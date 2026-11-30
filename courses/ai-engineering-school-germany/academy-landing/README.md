@@ -1,6 +1,6 @@
-# academy.datatalks.club: landing pages and the track test
+# datatalks.club/academy/: landing pages and the track test
 
-**13 November 2026.** Alexey's request (t3290u): put landing pages for the two candidate tracks on academy.datatalks.club, collect emails (the survey form collected none), research what makes course pages convert and build on that, and prepare a campaign that shows which track people want more, with channels and a budget. No money has been spent.
+**13 November 2026.** Alexey's request (t3290u): put landing pages for the two candidate tracks on datatalks.club/academy/, collect emails (the survey form collected none), research what makes course pages convert and build on that, and prepare a campaign that shows which track people want more, with channels and a budget. No money has been spent.
 
 | File | Content |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## In short
 
-- **Site**: [academy.datatalks.club](https://academy.datatalks.club/) with one page per track, [agentic engineering](https://academy.datatalks.club/agentic-engineering/) and [AI engineering](https://academy.datatalks.club/ai-engineering/). The pages are identical in structure. The only action is "Join the shortlist", and the email is required.
+- **Site**: [datatalks.club/academy/](https://datatalks.club/academy/) with one page per track, [agentic engineering](https://datatalks.club/academy/agentic-engineering/) and [AI engineering](https://datatalks.club/academy/ai-engineering/). The pages are identical in structure. The only action is "Join the shortlist", and the email is required.
 - **Storage**: every signup is stored with the track and the link tags of the post or ad it came from. Page views are counted per page and source without cookies.
 - **Survey**: after signing up, a visitor can open the existing survey with the email and track prefilled.
 - **Campaign**: one week of organic posts to the home page, then a 14-day paid test on Meta, Google Search, Reddit and LinkedIn with one ad per track on equal terms. A fixed rule decides: a track wins if it brings at least 1.5 times the signups per 1,000 ad impressions, more signups per euro on both Meta and Google, and the organic choices point the same way.

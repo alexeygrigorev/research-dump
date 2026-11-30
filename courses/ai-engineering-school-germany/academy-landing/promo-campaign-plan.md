@@ -6,7 +6,7 @@ This plan replaces the channel budgets in the [earlier paid-ads plan](../oversub
 
 ## The question
 
-Two tracks are candidates for the first cohort in April 2027: **agentic engineering** and **AI engineering**. Each has a landing page on academy.datatalks.club with one action: leave an email to join that track's shortlist. The campaign sends comparable traffic to both and measures which one more people sign up for. It also builds the list of emails that the survey form did not collect.
+Two tracks are candidates for the first cohort in April 2027: **agentic engineering** and **AI engineering**. Each has a landing page on datatalks.club/academy/ with one action: leave an email to join that track's shortlist. The campaign sends comparable traffic to both and measures which one more people sign up for. It also builds the list of emails that the survey form did not collect.
 
 | | |
 |---|---|
@@ -181,18 +181,18 @@ Use these exact links so the source is recorded with every signup and page view.
 
 | Channel | Link |
 |---|---|
-| LinkedIn, organic | `https://academy.datatalks.club/?utm_source=linkedin&utm_medium=organic&utm_campaign=track-test-2026-11` |
-| X | `https://academy.datatalks.club/?utm_source=x&utm_medium=organic&utm_campaign=track-test-2026-11` |
-| Newsletter | `https://academy.datatalks.club/?utm_source=newsletter&utm_medium=email&utm_campaign=track-test-2026-11` |
-| Telegram | `https://academy.datatalks.club/?utm_source=telegram&utm_medium=community&utm_campaign=track-test-2026-11` |
-| Slack | `https://academy.datatalks.club/?utm_source=slack&utm_medium=community&utm_campaign=track-test-2026-11` |
-| YouTube | `https://academy.datatalks.club/?utm_source=youtube&utm_medium=organic&utm_campaign=track-test-2026-11` |
-| Meta ad, agentic | `https://academy.datatalks.club/agentic-engineering/?utm_source=meta&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=agentic-seats` |
-| Meta ad, AI | `https://academy.datatalks.club/ai-engineering/?utm_source=meta&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=ai-seats` |
-| Google ad, agentic | `https://academy.datatalks.club/agentic-engineering/?utm_source=google&utm_medium=cpc&utm_campaign=track-test-2026-11&utm_content=agentic-rsa&utm_term={keyword}` |
-| Google ad, AI | `https://academy.datatalks.club/ai-engineering/?utm_source=google&utm_medium=cpc&utm_campaign=track-test-2026-11&utm_content=ai-rsa&utm_term={keyword}` |
+| LinkedIn, organic | `https://datatalks.club/academy/?utm_source=linkedin&utm_medium=organic&utm_campaign=track-test-2026-11` |
+| X | `https://datatalks.club/academy/?utm_source=x&utm_medium=organic&utm_campaign=track-test-2026-11` |
+| Newsletter | `https://datatalks.club/academy/?utm_source=newsletter&utm_medium=email&utm_campaign=track-test-2026-11` |
+| Telegram | `https://datatalks.club/academy/?utm_source=telegram&utm_medium=community&utm_campaign=track-test-2026-11` |
+| Slack | `https://datatalks.club/academy/?utm_source=slack&utm_medium=community&utm_campaign=track-test-2026-11` |
+| YouTube | `https://datatalks.club/academy/?utm_source=youtube&utm_medium=organic&utm_campaign=track-test-2026-11` |
+| Meta ad, agentic | `https://datatalks.club/academy/agentic-engineering/?utm_source=meta&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=agentic-seats` |
+| Meta ad, AI | `https://datatalks.club/academy/ai-engineering/?utm_source=meta&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=ai-seats` |
+| Google ad, agentic | `https://datatalks.club/academy/agentic-engineering/?utm_source=google&utm_medium=cpc&utm_campaign=track-test-2026-11&utm_content=agentic-rsa&utm_term={keyword}` |
+| Google ad, AI | `https://datatalks.club/academy/ai-engineering/?utm_source=google&utm_medium=cpc&utm_campaign=track-test-2026-11&utm_content=ai-rsa&utm_term={keyword}` |
 | Reddit ad, agentic / AI | same pattern with `utm_source=reddit&utm_medium=paid-social` and `utm_content=agentic-seats` / `ai-seats` |
-| LinkedIn, promoted post | `https://academy.datatalks.club/?utm_source=linkedin&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=promoted` |
+| LinkedIn, promoted post | `https://datatalks.club/academy/?utm_source=linkedin&utm_medium=paid-social&utm_campaign=track-test-2026-11&utm_content=promoted` |
 
 `utm_content` names the ad arm and the creative (`agentic-seats`, `ai-seats`, `agentic-alexey`, `ai-alexey`). Every paid link must carry it, for two reasons. The page view counter does not store `utm_medium`, so without it paid and organic LinkedIn would land in one counter. And the site keeps the link tags when a visitor moves to the other track's page, so the arm name is the only way to tell a visitor of the agentic ad who ended up on the AI page from a visitor of the AI ad.
 
@@ -236,9 +236,9 @@ Fixed now, before any data exists. "Signups" means first-choice signups (one per
 
 ## Before any spend
 
-- [ ] academy.datatalks.club is live on its own domain, and a test signup with link tags arrives in the export.
+- [ ] datatalks.club/academy/ is live on its own domain, and a test signup with link tags arrives in the export.
 - [ ] Impressum and privacy notice are live (they are part of the site).
-- [ ] `http://academy.datatalks.club` redirects to `https://` (signups from the plain-http page are refused by the API).
+- [ ] `https://datatalks.club/academy/` redirects to `https://` (signups from the plain-http page are refused by the API).
 - [ ] Alexey has approved the budget, the channels and the ad copy in writing.
 - [ ] Ad accounts exist and billing works; Meta's special category prompt was checked. Meta placements are fixed to feed, the same in both arms.
 - [ ] Every paid link carries its arm in `utm_content`.

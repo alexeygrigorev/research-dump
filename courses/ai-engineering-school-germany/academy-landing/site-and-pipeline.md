@@ -1,6 +1,6 @@
 # The site and the signup pipeline
 
-**13 November 2026, updated after the [Carbon](reviews/carbon-review.md) and [Astra](reviews/astra-review.md) reviews.** How academy.datatalks.club is built, where signups go, and how it connects to the existing survey form. Request: t3290u.
+**13 November 2026, updated after the [Carbon](reviews/carbon-review.md) and [Astra](reviews/astra-review.md) reviews.** How the DataTalksClub Academy site is built, where signups go, and how it connects to the existing survey form. Request: t3290u.
 
 ## What exists
 
@@ -9,7 +9,7 @@
 | Site source | [DataTalksClub/academy](https://github.com/DataTalksClub/academy) | Astro, static output, GitHub Pages. Spec with all copy and design decisions: [`docs/SPEC.md`](https://github.com/DataTalksClub/academy/blob/main/docs/SPEC.md) |
 | Pages | `/` (both tracks, random order), `/agentic-engineering/`, `/ai-engineering/`, `/privacy/`, `/impressum/` | The two track pages come from one template and differ only in track data |
 | Signup API | [DataTalksClub/aws-infra `main/academy`](https://github.com/DataTalksClub/aws-infra/tree/main/main/academy), merged in [PR #141](https://github.com/DataTalksClub/aws-infra/pull/141) | Lambda `academy-signup-api` behind a Function URL, DynamoDB table `academy-signups`, main AWS account, eu-west-1 |
-| DNS | `main/website-static/dns.tf`, key `academy_cname` | CNAME `academy.datatalks.club` to `datatalksclub.github.io` |
+| Site | DataTalksClub website | Academy pages are published at `https://datatalks.club/academy/` |
 
 ## Why this setup
 
@@ -43,12 +43,12 @@ What changed with the site:
 
 1. **The email comes first.** A visitor joins a shortlist with an email before anything else. The survey is the second step, not the first.
 2. **The survey is prefilled.** The "Take the survey" button opens the form with the track (question 1) and the email (last question) already filled in, so a survey answer can be matched to a shortlist signup by email.
-3. **From now on, posts and ads link to academy.datatalks.club**, not to the form.
+3. **From now on, posts and ads link to https://datatalks.club/academy/**, not to the form.
 
 Two changes only Alexey can make, in the form's editor:
 
 - Make "What's your email address?" **required**, or turn on "Collect email addresses". Today it is optional, with the help text "Leave your email only if you agreed to a follow-up".
-- Add the academy link to the form's confirmation message, for people who still arrive at the form directly: `https://academy.datatalks.club/?utm_source=survey&utm_medium=referral&utm_campaign=track-test-2026-11`.
+- Add the academy link to the form's confirmation message, for people who still arrive at the form directly: `https://datatalks.club/academy/?utm_source=survey&utm_medium=referral&utm_campaign=track-test-2026-11`.
 
 The prefill depends on the form's field ids (`entry.1984241375` for the track, `entry.1840392648` for the email). If the questions are deleted and recreated, the ids change and the link in the site's `SignupForm` has to be updated. Editing the question text does not change them.
 

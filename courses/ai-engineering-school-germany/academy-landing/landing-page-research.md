@@ -1,6 +1,6 @@
 # What makes course landing pages convert: research and how it was applied
 
-**13 November 2026.** Research for the two track landing pages on academy.datatalks.club (request t3290u). Every page in the first table was fetched on 13 November 2026 unless marked otherwise. Numbers are quoted from the linked sources; where a figure could not be checked against its primary source it is marked *unverified*. The last column of each table says what the site does with the finding. The site spec is in [DataTalksClub/academy `docs/SPEC.md`](https://github.com/DataTalksClub/academy/blob/main/docs/SPEC.md).
+**13 November 2026.** Research for the two track landing pages on datatalks.club/academy/ (request t3290u). Every page in the first table was fetched on 13 November 2026 unless marked otherwise. Numbers are quoted from the linked sources; where a figure could not be checked against its primary source it is marked *unverified*. The last column of each table says what the site does with the finding. The site spec is in [DataTalksClub/academy `docs/SPEC.md`](https://github.com/DataTalksClub/academy/blob/main/docs/SPEC.md).
 
 ## 1. Pages examined
 
