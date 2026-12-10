@@ -51,6 +51,10 @@ sudo journalctl -u tailscaled -n 50
 
 ## Services
 
-- **Speech-to-text on pgx2:** Nemotron 3.5 Transcribe (NVIDIA NIM `nemotron-transcribe:1.0.0`, NVFP4) at `http://192.168.86.62:9000` on the LAN and `http://100.78.48.109:9000` on the tailnet. The API is OpenAI-compatible (`/v1/audio/transcriptions`), with word timestamps and speaker diarization. Live since 2026-12-10.
+- **Speech-to-text on pgx2, default: Cohere Transcribe 2.** It runs on vLLM (`vllm/vllm-openai:cohere-asr-v2`) on port 9001 and has been on since 2026-12-10.
+  - It was the best open English model in Dec 2026, at 4.39% WER.
+  - It gives word timestamps and covers 14 languages, with no Russian and no speaker labels.
+- **Speech-to-text on pgx2, alternative: Nemotron 3.5 Transcribe.** It runs as NVIDIA NIM `nemotron-transcribe:1.0.0` (NVFP4) on port 9000 and is off by default.
+  - It covers 40 languages, including Russian, and does speaker diarization.
   - The NVIDIA account is `orin@datatalks.club`. Its password and NGC key are in DataOps secrets as `orin.nvidia` and `orin.nvidia-ngc-api-key`.
-  - Usage and operation: the `pgx-boxes` skill in bots-management (`references/transcribe.md`).
+- **Endpoints, usage and on/off commands:** the `pgx-boxes` skill in bots-management (`references/transcribe.md`).
