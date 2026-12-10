@@ -1,0 +1,746 @@
+{
+  "research_date": "2026-12-10",
+  "timezone": "Europe/Berlin",
+  "method": "Primary documentation, dated contracts and actual source documents. Publisher assertions are not independent operational/payout verification.",
+  "public_sources": [
+    {
+      "id": "G1",
+      "title": "Current offer, $0.79 partner rate, 70%, direct node choice",
+      "url": "https://gpuwerk.com/rent-out-your-spark/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "G2",
+      "title": "Lenovo eligibility, setup, network, partner clusters",
+      "url": "https://gpuwerk.com/rent-out-your-spark/requirements/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "G3",
+      "title": "v10, 8 Dec 2026; binding earnings, wipe, forfeiture, payout and sent-in schedules",
+      "url": "https://gpuwerk.com/legal/partner-agreement/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "G4",
+      "title": "v6, 8 Dec 2026; network/outages/fees/payout thresholds",
+      "url": "https://gpuwerk.com/legal/platform-rules/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "G5",
+      "title": "Self-reported Nov6–Dec6 partner utilization and method",
+      "url": "https://gpuwerk.com/rent-out-your-spark/stats/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "G6",
+      "title": "Provider's isolation and egress description",
+      "url": "https://gpuwerk.com/rent-out-your-spark/safety/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "P1",
+      "title": "ARM GB10, pairing restriction, retail comparison",
+      "url": "https://primcast.com/marketplace/spark",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "P2",
+      "title": "Host networking, agent setup and OS conditions",
+      "url": "https://primcast.com/marketplace",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "P3",
+      "title": "v2026-10-07; contract, payout, egress, affiliate supply",
+      "url": "https://primcast.com/marketplace-terms",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "S1",
+      "title": "Reciprocal affiliation; host-rent and payout terms",
+      "url": "https://serverroom.net/marketplace-terms",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "S2",
+      "title": "Current supplier offer",
+      "url": "https://serverroom.net/marketplace",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V1",
+      "title": "Official ARM/GB10 support",
+      "url": "https://vast.ai/article/august-2026-product-update",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V2",
+      "title": "Network, CPU/CUDA, storage, dedicated-use verification requirements",
+      "url": "https://docs.vast.ai/host/verification-stages",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V3",
+      "title": "Supplier setup, offers, rental obligations",
+      "url": "https://docs.vast.ai/host/hosting-overview",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V4",
+      "title": "Host-set pricing change; surcharge replaces deduction",
+      "url": "https://vast.ai/article/june-2024-product-update",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V5",
+      "title": "Typical retail/host relation and dashboard occupancy access",
+      "url": "https://vast.ai/article/how-much-money-can-you-earn-renting-out-your-gpu-on-vast-ai",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V6",
+      "title": "Payment providers, minimum and schedule",
+      "url": "https://docs.vast.ai/host/payment",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "V7",
+      "title": "GB10 description, current-offer availability not established",
+      "url": "https://vast.ai/pricing/gpu/GB10",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "R1",
+      "title": "Suggested price, host invitation and absent Spark history",
+      "url": "https://rentgpupower.com/gpu/dgx-spark",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O1",
+      "title": "New Community Cloud hosts closed",
+      "url": "https://docs.runpod.io/pods/choose-a-pod",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O2",
+      "title": "Legacy host offer replaced by Lightning AI redirect",
+      "url": "https://www.tensordock.com/host.html",
+      "redirect_url": "https://www.tensordock.com/lightning",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O3",
+      "title": "x86/Windows requirements",
+      "url": "https://support.salad.com/faq/compatibility/is-my-machine-compatible-with-salad/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O4",
+      "title": "Linux closed beta and no macOS",
+      "url": "https://support.salad.com/faq/compatibility/do-you-support-macos-and-linux/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O5",
+      "title": "No GB10 or M5 Ultra listed",
+      "url": "https://io.net/docs/guides/workers/supported-devices",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O6",
+      "title": "Linux AMD/Intel requirement",
+      "url": "https://io.net/docs/guides/workers/install-on-ubuntu",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O7",
+      "title": "IO Coin rewards",
+      "url": "https://io.net/docs/guides/workers/rewards-wallets",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O8",
+      "title": "Official x86-only statement",
+      "url": "https://akash.network/docs/providers/getting-started/hardware-requirements/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O9",
+      "title": "Project engineering report of ARM64 deployment",
+      "url": "https://github.com/orgs/akash-network/discussions/1541",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "O10",
+      "title": "Release adds architecture reporting/bid filter",
+      "url": "https://github.com/akash-network/provider/releases/tag/v0.16.4",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "verification": "publisher_documentation_not_independent_host_payout_test"
+    },
+    {
+      "id": "H01",
+      "title": "Lenovo PGX PSREF",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_PGX/ThinkStation_PGX_Spec.PDF",
+      "retrieval": "opened_pdf",
+      "source_date": "2026-11-17",
+      "scope": "PGX 128GB, Arm CPU, GPU, ports,240W adapter and cluster cabling",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H02",
+      "title": "Apple Mac Studio specifications",
+      "url": "https://www.apple.com/mac-studio/specs/",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "M5 Ultra36/80/32,256GB and2TB possible;1.2TB/s,10GbE,480W electrical specification",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H03",
+      "title": "MLX unified memory",
+      "url": "https://ml-explore.github.io/mlx/build/html/usage/unified_memory.html",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "CPU and GPU share memory pool",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H04",
+      "title": "NVIDIA Spark known issues",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/known-issues.html",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "nvidia-smi Memory-Usage not supported expected; CUDA memory accounting UMA caveat",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H05",
+      "title": "NVIDIA Spark container runtime",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/nvidia-container-runtime-for-docker.html",
+      "retrieval": "opened_html",
+      "source_date": "2026-11-25",
+      "scope": "GPU container runtime and preinstalled toolkit",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H06",
+      "title": "Docker Desktop GPU passthrough",
+      "url": "https://docs.docker.com/desktop/features/gpu/",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Linux container GPU passthrough in Desktop scoped to WindowsWSL2; distinguish native inference",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H07",
+      "title": "NVIDIA NGC on Spark",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/ngc.html",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Arm64 tooling,model-specific NIM support,production NIM licensing",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H08",
+      "title": "Docker Model Runner",
+      "url": "https://docs.docker.com/ai/model-runner/",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Apple Silicon native inference engines outside container in sandbox",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H09",
+      "title": "NVIDIA connect multiple Sparks",
+      "url": "https://build.nvidia.com/spark/connect-multiple-sparks/overview",
+      "retrieval": "search_extraction",
+      "source_date": null,
+      "scope": "ConnectX RDMA interconnect and multi-node cluster",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H10",
+      "title": "NVIDIA vLLM across Sparks",
+      "url": "https://build.nvidia.com/spark/vllm-cluster/intermediate",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Per-node container,head API,model distributed across nodes",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H11",
+      "title": "NVIDIA Spark CUDA porting",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark-porting-guide/latest/porting/cuda.html",
+      "retrieval": "opened_html",
+      "source_date": "2026-11-16",
+      "scope": "Classic GPUDirect RDMA unsupported;alternative buffers",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H12",
+      "title": "NVIDIA Spark hardware",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+      "retrieval": "opened_html",
+      "source_date": "2026-11-25",
+      "scope": "GB10SoCTDP140W;PSU240W",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H13",
+      "title": "Apple Mac Studio power consumption",
+      "url": "https://support.apple.com/en-ie/102027",
+      "retrieval": "full_search_extraction_direct_open_failed",
+      "source_date": "2026-09-21",
+      "scope": "M5Ultra512GB/16TB:9W Finder idle,385W max;wall power including losses;not owner config",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H14",
+      "title": "Apple MLX distributed inference research",
+      "url": "https://machinelearning.apple.com/research/mlx-distributed-inference",
+      "retrieval": "opened_html",
+      "source_date": "2026-10-15",
+      "scope": "M5Ultra512GB peak around300W for tested LLM workloads",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H15",
+      "title": "NVIDIA Spark release notes",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "retrieval": "opened_html",
+      "source_date": "2026-11-25",
+      "scope": "January2026 unusedConnectX savings up to18W;OEM update timing caveat",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H16",
+      "title": "NVIDIA SMI",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+      "retrieval": "search_extraction",
+      "source_date": null,
+      "scope": "Board/GPU power is not necessarily full-system wall measurement",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H17",
+      "title": "Apple macOS Tahoe26 SLA",
+      "url": "https://www.apple.com/legal/sla/docs/macOSTahoe.pdf",
+      "retrieval": "opened_pdf",
+      "source_date": null,
+      "scope": "Sections2I/2J/3:general rental restrictions and developer leasing exception;actual shipped license applicability not established",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H18",
+      "title": "Apple software license landing page",
+      "url": "https://www.apple.com/legal/sla/",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Purchase/shipped software terms can differ from website version",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "H19",
+      "title": "Docker Engine security",
+      "url": "https://docs.docker.com/engine/security/",
+      "retrieval": "opened_html",
+      "source_date": null,
+      "scope": "Daemon control and host mount privileges,container isolation limitations",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "MAC01",
+      "title": "Darkbloom provider overview",
+      "url": "https://docs.darkbloom.dev/provider/overview",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC02",
+      "title": "Darkbloom install",
+      "url": "https://docs.darkbloom.dev/provider/install",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC03",
+      "title": "Darkbloom quickstart",
+      "url": "https://docs.darkbloom.dev/quickstart-provider",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC04",
+      "title": "Darkbloom earnings",
+      "url": "https://docs.darkbloom.dev/provider/earnings",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC05",
+      "title": "Darkbloom hardware requirements",
+      "url": "https://github.com/Layr-Labs/d-inference/blob/master/docs/provider/hardware-requirements.md",
+      "type": "official_repository_documentation",
+      "page_updated": "2026-12-04",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC06",
+      "title": "Darkbloom base reward troubleshooting",
+      "url": "https://github.com/Layr-Labs/d-inference/blob/master/docs/provider/base-rewards.md",
+      "type": "official_repository_documentation",
+      "page_updated": "2026-10-25",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC07",
+      "title": "Darkbloom about and estimator",
+      "url": "https://www.darkbloom.ai/about",
+      "type": "company_marketing",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC08",
+      "title": "Darkbloom terms",
+      "url": "https://www.darkbloom.ai/terms",
+      "type": "official_legal_terms",
+      "page_updated": "2026-08-28",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC09",
+      "title": "Darkbloom current attestation",
+      "url": "https://docs.darkbloom.dev/security/attestation",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC10",
+      "title": "Darkbloom on OpenRouter",
+      "url": "https://openrouter.ai/provider/darkbloom",
+      "type": "distribution_partner_primary",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC11",
+      "title": "OpenRouter provider registry",
+      "url": "https://openrouter.ai/Providers",
+      "type": "distribution_partner_primary",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC12",
+      "title": "RentGPUPower Mac guide",
+      "url": "https://rentgpupower.com/guides/rent-out-your-mac",
+      "type": "official_documentation",
+      "page_updated": "2026-11-10",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC13",
+      "title": "RentGPUPower API and host docs",
+      "url": "https://rentgpupower.com/docs",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC14",
+      "title": "RentGPUPower payout fees",
+      "url": "https://rentgpupower.com/guides/withdraw-your-earnings",
+      "type": "official_documentation",
+      "page_updated": "2026-11-11",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC15",
+      "title": "RentGPUPower Mac listings",
+      "url": "https://rentgpupower.com/market?kind=mac",
+      "type": "marketplace_asking_price_snapshot",
+      "warning": "Search snapshot and subsequent direct page differed in filters/state; not executed rentals or guaranteed live inventory.",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC16",
+      "title": "DePIN.as homepage",
+      "url": "https://depin.as/",
+      "type": "company_marketing",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC17",
+      "title": "DePIN.as Mac setup article",
+      "url": "https://depin.as/blog/make-money-with-your-mac-2026",
+      "type": "official_setup_article",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC18",
+      "title": "DePIN.as seller terms",
+      "url": "https://depin.as/seller-terms",
+      "type": "official_legal_terms",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC19",
+      "title": "DePIN.as subprocessors",
+      "url": "https://depin.as/subprocessors",
+      "type": "official_legal_disclosure",
+      "page_updated": "2026-12-08",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC20",
+      "title": "Antseed own-provider setup",
+      "url": "https://antseed.com/docs/provide/",
+      "type": "official_documentation",
+      "page_updated": "2026-12-10",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC21",
+      "title": "Antseed FAQ",
+      "url": "https://antseed.com/docs/faq/",
+      "type": "official_documentation",
+      "page_updated": "2026-12-10",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC22",
+      "title": "Antseed Mac Colony",
+      "url": "https://antseed.com/colony/",
+      "type": "official_early_access_program",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC23",
+      "title": "Umbra provider agreement",
+      "url": "https://tryumbra.dev/provider-agreement/",
+      "type": "official_draft_legal_terms",
+      "page_updated": "2026-07-04",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC24",
+      "title": "Umbra provider offer",
+      "url": "https://tryumbra.dev/become-a-provider/",
+      "type": "official_program_marketing",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC25",
+      "title": "Umbra installation and permissions",
+      "url": "https://tryumbra.dev/download/",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC26",
+      "title": "United Compute FAQ",
+      "url": "https://unitedcompute.si/faq",
+      "type": "official_documentation",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC27",
+      "title": "United Compute earn rates",
+      "url": "https://unitedcompute.si/earn",
+      "type": "official_program_rates",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC28",
+      "title": "Recursive host page",
+      "url": "https://recursive.cash/host",
+      "type": "company_marketing",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC29",
+      "title": "Recursive homepage",
+      "url": "https://recursive.cash/",
+      "type": "company_marketing",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC30",
+      "title": "MLX Network mining guide",
+      "url": "https://mlx.app/learn/start-earning-mlx-on-mac",
+      "type": "official_token_program_guide",
+      "page_updated": "2026-11-28",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC31",
+      "title": "SomeNodes / Smarty Pants homepage",
+      "url": "https://smartypants.network/",
+      "type": "official_intro_offer",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC32",
+      "title": "Mac Mini Vault rental versus colocation",
+      "url": "https://www.macminivault.com/dedicated-mac-studio/",
+      "type": "official_service_prices",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "MAC33",
+      "title": "MacWeb colocation",
+      "url": "https://macweb.com/colocation",
+      "type": "official_service_description",
+      "accessed_date": "2026-12-10"
+    },
+    {
+      "id": "FX01",
+      "title": "ECB USD reference rate",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+      "accessed_date": "2026-12-10",
+      "observation_date": "2026-12-10",
+      "value": "USD 1.0855 per EUR",
+      "source_type": "primary"
+    },
+    {
+      "id": "G7",
+      "title": "GPUwerk host FAQ",
+      "url": "https://gpuwerk.com/rent-out-your-spark/faq/",
+      "accessed_date": "2026-12-10",
+      "source_type": "primary",
+      "caveat": "Some passages lag newer contract/rules; use dated binding terms for conflicts"
+    }
+  ],
+  "private_source_provenance": [
+    {
+      "id": "OWNER01",
+      "type": "user_statement",
+      "description": "Chat: Berlin, two Lenovo PGX, approximately EUR 10,900 pair cost, personal-use motivation, tax-free scenario request",
+      "public_record": "inputs-and-provenance.md"
+    },
+    {
+      "id": "OWNER02",
+      "type": "user_attachment",
+      "description": "gasag.pdf, 7 scanned pages; pp1,2,6 tariff/billing/price protection; all pages visually inspected",
+      "accessed_date": "2026-12-10",
+      "public_record": "inputs-and-provenance.md"
+    },
+    {
+      "id": "OWNER03",
+      "type": "authorized_email",
+      "description": "MacTrade Bestellbestätigung, 2 November 2026: ordered configuration and net/gross cost",
+      "accessed_date": "2026-12-10",
+      "public_record": "inputs-and-provenance.md"
+    },
+    {
+      "id": "OWNER04",
+      "type": "authorized_email",
+      "description": "MacTrade delivery response, 13 November 2026: early to mid-January estimate; targeted search found no later matching update",
+      "accessed_date": "2026-12-10",
+      "public_record": "inputs-and-provenance.md"
+    },
+    {
+      "id": "REPO01",
+      "type": "existing_repository_note",
+      "description": "PGX access/environment notes committed 10 December 2026; no fresh machine checks",
+      "url": "https://github.com/alexeygrigorev/research-dump/blob/ac2a2dc871d97c78cdbe3376440e46f776db9943/engineering/pgx-boxes/README.md"
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "url": "https://api.darkbloom.dev/v1/stats",
+      "reason": "Not accessible via web reader; no live statistics independently collected."
+    },
+    {
+      "url": "https://api.darkbloom.dev/v1/pricing",
+      "reason": "Not accessible via web reader; no direct current token price table collected."
+    },
+    {
+      "url": "https://api.darkbloom.dev/v1/leaderboard?metric=earnings&window=7d",
+      "reason": "Not accessible via web reader; no per-host earnings distribution collected."
+    },
+    {
+      "url": "https://rentgpupower.com/api/listings?kind=mac&sort=best",
+      "reason": "Not accessible via web reader; listings treated as search-page observations only."
+    },
+    {
+      "url": "https://github.com/Layr-Labs/darkbloom-platform/tree/master",
+      "reason": "Not accessible via web reader; historical reward constants cannot establish deployed policy."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Explicit sensitivity design, not forecasts or observed utilization",
+  "calendar_paid_fractions": [0, 0.10, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.65, 0.70, 0.75, 0.80, 0.90, 1.0],
+  "mac_hypothetical_host_eur_per_paid_hour": [0.10, 0.25, 0.50, 0.75, 1.0],
+  "mixed_fleet_hypothetical_mac_host_eur_per_paid_hour": [0.25, 0.75],
+  "legacy_pgx_host_eur_per_paid_hour": 0.48,
+  "recovery_targets": [
+    {"name": "one_quarter", "numerator": 1, "denominator": 4},
+    {"name": "one_third", "numerator": 1, "denominator": 3},
+    {"name": "one_half", "numerator": 1, "denominator": 2},
+    {"name": "all", "numerator": 1, "denominator": 1}
+  ],
+  "mac_target_paid_fraction": 0.50,
+  "sensitivity_paid_fraction": 0.40,
+  "additional_unpaid_active_fraction": 0.10,
+  "rate_haircut_fraction": 0.20,
+  "electricity_price_increase_fraction": 0.20,
+  "reduced_online_fraction": 0.50,
+  "listed_paid_fraction_when_reduced_online": 0.40,
+  "off_w_per_device": 0,
+  "host_revenue_reversal_fraction": 0,
+  "payout_fee_fraction_of_unreversed_revenue": 0,
+  "annual_payout_fixed_fee_eur": 0,
+  "rounding": "Calculations retain Decimal precision; CSV/Markdown display rounding only. Not a payout invoice."
+}
