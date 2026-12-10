@@ -1,0 +1,56 @@
+# Alternative monetization: decentralized AI, mining and own services
+
+Snapshot: 2026-12-10. Follow-up to [the rental research](README.md). Screening, not verified earnings or an instruction to install software. No new hardware, wallets, accounts or services were activated.
+
+## Baseline and comparison
+
+Use the original inputs: two GB10 PGXs, EUR 10,900 pair, 128 GB advertised unified memory each; ordered Mac Studio M5 Ultra 256 GB, EUR 10,831.05 net / 12,888.95 gross; GASAG EUR 0.2994/kWh gross. At 40% paid calendar utilization GPUwerk's illustrative separate-PGX contribution is EUR 3,130/year after electricity and platform share; actual paid demand is unknown. Original model assumes 40 W idle / 150 W loaded per PGX and 30/200 W for Mac; these are not measured wall power. Avoid double-counting simultaneous compute streams.
+
+## New routes to investigate
+
+| Route | Compensation | PGX | Mac | Evidence and limits |
+| --- | --- | --- | --- | --- |
+| Katara Cortex | USDC for completed inference requests | ARM64 container/GB10 admission unverified | Apple Silicon family supported; exact M5 Ultra profile unverified | [Provider guide](https://docs.katara.com/providers/overview/), [hardware](https://docs.katara.com/providers/hardware/), [start](https://docs.katara.com/providers/start/). No stake/minimum commitment, outbound connection, 2% fee plus fixed USDC fee for certain x402 per-reply settlements. No independently verified demand/payout for these assets. |
+| Pearl PRL | Proof-of-useful-work block or pool rewards | Unofficial GB10 pre-alpha miner exists | No verified route | [Protocol](https://pearlresearch.ai/network), [mining](https://help.pearlresearch.ai/hc/en-us/articles/49191239541905-How-mining-on-Pearl-works), [GB10 benchmark](https://github.com/xXGuilasXx/spark-pearl-miner/blob/main/docs/en/BENCHMARKS.md), [miner](https://git.mitgai.net/xXGuilasXx/spark-pearl-miner). Not a verified supported production integration with paid customer inference. |
+| Bittensor | Subnet-specific alpha emissions based on competitive scoring | Depends on subnet software, memory and latency | Depends on subnet | [Mining docs](https://www.bittensor.com/docs/guides/mining), [developer guide](https://guides.learnbittensor.org/miners), [subnet directory](https://bittensor.ai/subnets/). Registration fee may be burned or partly locked; rewards and market liquidity volatile. |
+| IOTA Training at Home | Distributed AI training, wallet rewards | Linux/ARM route unclear | macOS application documented | [TAH guide](https://docs.macrocosmos.ai/product-and-services/tah), [FAQ](https://docs.macrocosmos.ai/product-and-services/tah/faqs), [SN9](https://bittensor.ai/subnets/9/). Current training sessions and actual payouts not verified. Distinct from [Liquid Compute](https://www.macrocosmos.ai/compute), whose accepted TEE-enabled datacenter GPUs exclude these systems in its published list. |
+| Lium SN51 | Rental and eligible idle emissions | GB10/ARM64 and Sysbox compatibility not established | No verified route | [Node requirements](https://docs.lium.io/providers/nodes/quickstart), [architecture](https://docs.lium.io/providers/architecture): public IP, ports, Docker; GPU mapping by memory does not prove GB10 works, secure idle pay conditional. |
+| Ridges SN62 / Hone SN5 | Competitive coding agent tasks | Useful for own development, not necessarily execution | Same | [Ridges](https://github.com/ridgesai/ridges/blob/main/llms.txt), [SN62](https://bittensor.ai/subnets/62), [SN5](https://bittensor.ai/subnets/5/). Ridges platform evaluates submitted agents, Hone documents Bedrock; don't assume local inference can substitute. |
+| MLX Network | MLX token for verified AI jobs | No | Apple Silicon | [Node guide](https://mlx.app/learn/start-earning-mlx-on-mac): free seat up to 1 MLX/day, paid seats raise ceilings; locked tokens, uncertain liquidity and value. No paid seat purchase assumed. |
+| Decoupled AI | Crypto for distributed inference | Claimed general ARM64 and NVIDIA support, exact combination unverified | Claimed M-series support | [Website](https://decoupled.ai/). No verified payout, rate or real demand. |
+| Akash | Lease payments | ARM64 general compute mentioned, standard provider requirements x86_64; GB10 unverified | Not standard provider | [Provider requirements](https://akash.network/use-cases/providers/). Kubernetes/public IP operational overhead. |
+| Nosana | NOS for jobs | GB10 not listed and current host service x86-64 | No | [Supported GPUs](https://learn.nosana.com/hosts/grid), [host service](https://learn.nosana.com/hosts/host-service.html). |
+| io.net | Worker compute rewards | Unverified | Published M1-M3 guide; new worker onboarding disabled | [Support](https://ionet.freshdesk.com/en/support/solutions/articles/156000014581-how-to-add-a-new-worker-macos). |
+| Render Network | Rendering and compute | No explicit GB10 qualification | No verified host route | [Compute waitlist](https://know.rendernetwork.com/general-render-network/what-role-am-i/how-to-get-started-1/render-compute-network-gpu-compute-node-waitlist-faq). |
+| Gensyn | Experimental distributed training | Watch | Watch | [RL Swarm](https://docs.gensyn.ai/testnet/rl-swarm), [testnet](https://docs.gensyn.ai/testnet). Official swarms paused, test tokens not income; no future airdrop assumed. |
+| BOINC/Gridcoin | Scientific work and GRC reward where project is whitelisted | Project-specific compatibility | BOINC Apple Silicon client available, project GPU support varies | [BOINC](https://www.boinc.org/download.php), [Gridcoin reward formula](https://gridcoin.us/wiki/magnitude). No verified net return; treat as volunteer research unless measured. |
+| Teale | Closed-loop inference credits | Unverified | Apple Silicon | [Credits](https://teale.com/docs/guides/earn-credits/). No fiat/stablecoin cashout, possible avoided expense only. |
+
+## Mining: power economics
+
+At EUR 0.2994/kWh, continuous whole-machine draw of 50/100/150/200 W costs EUR 0.359/0.719/1.078/1.437 per day respectively. GPU-only telemetry is not wall consumption.
+
+Pearl: a community GB10 implementation reports roughly 74–78 TH/s at 63–67 W GPU-only in September 2026. A Dec 10 [Hashstat snapshot](https://hashstat.io/en/gpu) quotes USD 14.20/PH/day, implying 77.9 TH/s x 14.20/1000 = USD 1.106/day gross, or about EUR 1.02/day using the frozen USD/EUR 1.0855 from the rental model (not a newly verified FX rate). At 100 W wall this is ~EUR 0.30/day after electricity before miner/pool fees; at 150 W it is negative. Approximate break-even ~142 W before fees. [Minerstat](https://minerstat.com/coin/prl) displays conflicting current price/history figures, so this is a single-source hashprice sensitivity, not verified realizable revenue. The community miner is pre-alpha, charges a disclosed 2% developer fee, and reports stability/thermal issues at higher power. Do not copy its GPU clocks or run unreviewed binaries on personal machines. The official Pearl protocol supports useful inference-derived work, but the third-party GB10 miner is not evidence that simultaneous paid inference is supported. Pool availability and withdrawal must be verified.
+
+Monero: [community GB10 CPU benchmark](https://github.com/xXGuilasXx/spark-pearl-miner/blob/main/docs/en/DUAL-MINING.md) reports 7.45 kH/s RandomX with GPU idle. [Dec 10 network snapshot](https://projecthash.net/tools/mining-calculator/monero/) implies ~USD 0.02536 per kH/s/day, thus USD 0.19/day (~EUR 0.17) gross. Break-even whole-system power only ~24 W, before fees; likely unsuitable. No claim for Mac hash rate. Bitcoin ASIC competition and Ethereum's proof-of-stake make classic BTC/ETH mining inappropriate for these machines.
+
+## Own compute service and business use
+
+- OpenAI-compatible inference API with vLLM/llama.cpp on PGX, MLX on Mac. Try [OpenRouter provider application](https://openrouter.ai/providers/apply) only after measuring latency, throughput, reliability and documented privacy; acceptance not guaranteed. At 30 output tok/s and hypothetical EUR 1/million output tokens, revenue EUR 0.108 per fully productive hour (input billing, batching, fees, costs excluded). Need 142 output tok/s aggregate at that price to match EUR 0.509 per paid hour on GPUwerk. Not a current market quote.
+- Managed private model instances for small EU companies; charge for deployment, support, privacy, uptime, or batch turnaround rather than raw GPU. No GDPR guarantee from geography alone; use contractual and technical safeguards, isolation, and appropriate customer data handling.
+- Batch data processing: speech-to-text, OCR, document classification/extraction, embeddings, synthetic data generation, evals, LoRA fine-tuning, model quantization, benchmark-as-a-service. Example test offers EUR 200–500 per project or EUR 150–300/month for a dedicated workload; proposed prices, no validated demand.
+- Education/community infrastructure: course labs, sponsored workshops, local model benchmark reports, paid hands-on AI engineering access and demos. Limit concurrency and isolate student workloads; monetize via existing teaching and audience. Compute cost savings on existing external APIs are measurable avoided costs, not cash revenue.
+- Keep one machine for personal development; run paid batch jobs in otherwise idle windows. Only schedule a fallback miner when truly idle and when contractual terms permit it; never interrupt customer jobs or double-sell the same capacity.
+
+Combined nominal purchase basis EUR 23,788.95 (PGX user basis + gross Mac; PGX VAT basis unverified). Three-year simple recovery target ~EUR 661/month contribution after power, fees and other running costs, before taxes and without residual value; on PGX-only basis ~EUR 303/month. No revenue projections for untested networks.
+
+## Test order and safeguards
+
+1. Confirm baseline actual wall power and actual paid utilization with the existing rental pilot.
+2. Test Katara and IOTA on compatible hardware with no new stake, verify actual settled receipts and EUR realizability; record online, working, paid hours and actual power.
+3. Read subnet source and verify admission, economics, fees, rank and current reward before any Bittensor spend; run testnet where available. Treat Ridges/Hone as engineering contests rather than idle monetization.
+4. Only consider a tightly bounded Pearl benchmark on an isolated PGX if the code and dependencies are reviewed; measure wall watts and compare current pool hashprice, fees, withdrawal and temperature. Stop if net revenue is negative. No overclocking or paid mining package.
+5. Pre-sell a paid batch/service pilot before building infrastructure. Compare actual margin per hour of owner time and compute against passive rental.
+6. Dedicated OS/user, separate network from personal devices, no valuable wallet seeds or keys on worker, no arbitrary privileged unreviewed installers. No new hardware or paid token seats based on advertised ceilings. Treat German tax/accounting and commercial terms separately.
+
+Unverified: exact M5 Ultra/GB10 eligibility in new platforms, payout receipts, token liquidity, actual demand, local power, and profitability over time. Sources retrieved 2026-12-10; public documentation and vendor/community reports, not audited financial data.
