@@ -2,6 +2,10 @@
 
 Snapshot: 2026-12-10. Follow-up to [the rental research](README.md). Screening, not verified earnings or an instruction to install software. No new hardware, wallets, accounts or services were activated.
 
+## Follow-up: owner-controlled availability
+
+The [new flexible-use review](flexible-use/README.md) supersedes the priority ranking below for the owner's clarified pause/resume requirement. It adds paid macOS CI scenarios and real project evidence, confirms Katara's current Linux ARM serving-profile blocker, updates Pearl with vendor-documented GB10 support, and downgrades generic Bittensor income expectations. The [Mac mini addition](flexible-use/mac-mini.md) evaluates a cheaper purchase, actual class admission, public activity and how passive operation really is. The earlier hourly/project/token figures below remain screening assumptions; use the [new results](flexible-use/results.md) for limited availability and explicit owner labor.
+
 ## Baseline and comparison
 
 Use the original inputs: two GB10 PGXs, EUR 10,900 pair, 128 GB advertised unified memory each; ordered Mac Studio M5 Ultra 256 GB, EUR 10,831.05 net / 12,888.95 gross; GASAG EUR 0.2994/kWh gross. At 40% paid calendar utilization GPUwerk's illustrative separate-PGX contribution is EUR 3,130/year after electricity and platform share; actual paid demand is unknown. Original model assumes 40 W idle / 150 W loaded per PGX and 30/200 W for Mac; these are not measured wall power. Avoid double-counting simultaneous compute streams.

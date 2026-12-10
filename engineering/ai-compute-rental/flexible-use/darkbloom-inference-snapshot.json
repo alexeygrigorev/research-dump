@@ -1,0 +1,213 @@
+{
+  "source": "https://api.darkbloom.dev/v1/stats",
+  "retrieved_utc": "2026-12-10T22:36:27.455179+00:00",
+  "response_sha256": "dacc0c5b5dfb01b10cd2f0d8fcf11aaba3c39781d0257a47ca367e8b120617ab",
+  "selection": "Selected relevant chip cohorts from a public aggregate, not a full response or account-level receipt.",
+  "snapshot_at": "2026-12-10T22:36:24.327467483Z",
+  "active_providers": 973,
+  "model_earnings_window": {
+    "window": "7d",
+    "since": "2026-12-03T22:36:24.327467483Z",
+    "as_of": "2026-12-10T22:36:24.327467483Z",
+    "by_chip_window": "24h"
+  },
+  "selected_models": [
+    {
+      "id": "gemma-4-26b-qat-4bit",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 105,
+          "median_micro_usd_per_machine_day": "2004312",
+          "mean_micro_usd_per_machine_day": "2596414"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 49,
+          "median_micro_usd_per_machine_day": "127931",
+          "mean_micro_usd_per_machine_day": "154735"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6-35b-a3b-vl-mtp-mxfp8",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 69,
+          "median_micro_usd_per_machine_day": "577911",
+          "mean_micro_usd_per_machine_day": "1803176"
+        }
+      ]
+    },
+    {
+      "id": "EigenLabs/Qwen3.8-27B-4bit-mtp",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 48,
+          "median_micro_usd_per_machine_day": "2303223",
+          "mean_micro_usd_per_machine_day": "2390113"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 27,
+          "median_micro_usd_per_machine_day": "663178",
+          "mean_micro_usd_per_machine_day": "544598"
+        }
+      ]
+    },
+    {
+      "id": "gpt-oss-20b",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 28,
+          "median_micro_usd_per_machine_day": "424825",
+          "mean_micro_usd_per_machine_day": "580081"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 44,
+          "median_micro_usd_per_machine_day": "198903",
+          "mean_micro_usd_per_machine_day": "208978"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-35b-a3b",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 30,
+          "median_micro_usd_per_machine_day": "18168",
+          "mean_micro_usd_per_machine_day": "652679"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 15,
+          "median_micro_usd_per_machine_day": "0",
+          "mean_micro_usd_per_machine_day": "7175"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 68,
+          "median_micro_usd_per_machine_day": "1576204",
+          "mean_micro_usd_per_machine_day": "1939181"
+        }
+      ]
+    },
+    {
+      "id": "Qwen3.5-9B",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 18,
+          "median_micro_usd_per_machine_day": "734185",
+          "mean_micro_usd_per_machine_day": "1290052"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 24,
+          "median_micro_usd_per_machine_day": "54443",
+          "mean_micro_usd_per_machine_day": "92109"
+        }
+      ]
+    },
+    {
+      "id": "thinkingmachines/Inkling-2-Mini",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 18,
+          "median_micro_usd_per_machine_day": "55978",
+          "mean_micro_usd_per_machine_day": "103342"
+        }
+      ]
+    },
+    {
+      "id": "mimo-v2.6-flash-mopd",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 5,
+          "median_micro_usd_per_machine_day": "656832",
+          "mean_micro_usd_per_machine_day": "1193471"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.3-flash",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 8,
+          "median_micro_usd_per_machine_day": "957822",
+          "mean_micro_usd_per_machine_day": "1050943"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-3.5-lightning",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 19,
+          "median_micro_usd_per_machine_day": "40",
+          "mean_micro_usd_per_machine_day": "5032"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-3.5-super",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 6,
+          "median_micro_usd_per_machine_day": "182540",
+          "mean_micro_usd_per_machine_day": "294056"
+        }
+      ]
+    },
+    {
+      "id": "ternary-bonsai-2-27b",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 11,
+          "median_micro_usd_per_machine_day": "6758",
+          "mean_micro_usd_per_machine_day": "38717"
+        }
+      ]
+    },
+    {
+      "id": "EigenLabs/Ternary-Bonsai-2-9B-MLX-2bit",
+      "by_chip": [
+        {
+          "chip": "Apple M5 Ultra",
+          "machines": 8,
+          "median_micro_usd_per_machine_day": "17433",
+          "mean_micro_usd_per_machine_day": "29554"
+        },
+        {
+          "chip": "Apple M5 Pro",
+          "machines": 17,
+          "median_micro_usd_per_machine_day": "4532",
+          "mean_micro_usd_per_machine_day": "5884"
+        }
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "Per-model machine-day cohorts; uptime, hardware RAM, admission history and workload selection differ.",
+    "Do not sum medians or means across models into an assumed representative machine income.",
+    "The same physical machine can appear in more than one cohort.",
+    "Reported earnings are not independent bank receipts; no EUR return forecast is derived.",
+    "Missing chip rows are not proof that the hardware is rejected."
+  ]
+}

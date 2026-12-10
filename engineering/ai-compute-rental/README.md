@@ -2,12 +2,14 @@
 
 **Research snapshot: 10 December 2026.** The owner already has two Lenovo ThinkStation PGX/GB10 machines and has ordered a Mac Studio M5 Ultra. The goal is to offset ownership cost while preserving occasional personal use. This folder contains verified inputs, a review of **20 services / 22 participation routes**, sources, corrected scenario calculations and an actionable pilot plan.
 
-**Decision:** start by evaluating **one PGX on GPUwerk** if its OS replacement and uninterrupted-rental obligations are acceptable. **Primcast/ServerRoom** is a conditional alternative when retaining the existing system matters; **Vast.ai** depends on a much stronger home-network setup. For the Mac, investigate **Darkbloom or RentGPUPower after delivery**, with no assumed income until exact-machine admission and a successful payout are demonstrated. This is a proposed pilot, not an activated service or a promise of earnings.
+**Updated decision for owner-controlled use:** the [flexible-use follow-up](flexible-use/README.md) supersedes the initial dedicated-machine ranking. Prioritize a request-draining Mac pilot and bounded engineering projects; investigate paid macOS CI only after admission, concurrency, current pricing and licensing questions are resolved. GPUwerk remains a comparator for a PGX intentionally dedicated to rental. No verified passive route combines arbitrary interruptions with full one-year recovery.
 
 ## Start here
 
 | File | What it contains |
 | --- | --- |
+| [Latest: flexible use and one-year targets](flexible-use/README.md) | Revised priorities, interruption rules, Mac CI scenarios, project work and a measured owner-priority pilot |
+| [Mac mini: cheaper capital, passive-income limits](flexible-use/mac-mini.md) | Exact German configurations, job-class admission, current activity, power, conditional payback and operating effort |
 | [Inputs and provenance](inputs-and-provenance.md) | All relevant user-supplied prices, Mac order, GASAG contract, current setup and explicit assumptions |
 | [PGX providers](providers/pgx.md) | GPUwerk, Primcast, ServerRoom, Vast, RentGPUPower and screened alternatives |
 | [Apple Silicon providers](providers/apple-silicon.md) | Ten home-host/service routes plus two colocation alternatives; payout and exact-M5 qualification limits |

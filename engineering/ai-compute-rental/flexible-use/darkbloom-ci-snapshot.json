@@ -1,0 +1,52 @@
+{
+  "source": "https://api-sandbox.darkbloom.dev/v1/public/stats",
+  "retrieved_utc": "2026-12-10T22:34:01.819940+00:00",
+  "response_sha256": "d536e7dd7bda0cccd9665fb03d891ea8d9a991de4da30ea86ca40158a6057125",
+  "selection": "Public aggregate fields only; full response hash retained. Not an account earnings export.",
+  "data": {
+    "as_of": 1796942036,
+    "hosts": {
+      "online": 118,
+      "running": 0
+    },
+    "slots": {
+      "total": 387,
+      "free": 362
+    },
+    "jobs_running": 0,
+    "last_24h": {
+      "jobs": 459,
+      "wall_seconds": 164718,
+      "vcpu_seconds": 678884,
+      "linux_seconds": 103373,
+      "macos_seconds": 61345,
+      "projects": 1
+    },
+    "last_30d": {
+      "jobs": 149967,
+      "wall_seconds": 55790747,
+      "vcpu_seconds": 332511024,
+      "linux_seconds": 35964965,
+      "macos_seconds": 19825782,
+      "projects": 6
+    },
+    "top_projects_24h": [
+      {
+        "repository": "Layr-Labs/mlx-swift-lm",
+        "jobs": 130
+      }
+    ]
+  },
+  "derived": {
+    "last_24h_macos_job_hours": 17.040278,
+    "last_30d_macos_job_hours": 5507.161667
+  },
+  "interpretation_limits": [
+    "Executed job-seconds are not necessarily paid or settled seconds. Own-account jobs can settle at zero.",
+    "No per-host paid occupancy, runner-class price mix, German receipt or historical host-hour denominator is supplied.",
+    "Online hosts are a point-in-time count and cannot be divided into 30-day work to infer a typical owner return.",
+    "Zero jobs_running is an instant snapshot, not evidence of no activity.",
+    "The same customer may operate several projects; project counts do not identify independent paying customers.",
+    "The extent to which sandbox job totals exclude interactive agent sessions was not independently established."
+  ]
+}

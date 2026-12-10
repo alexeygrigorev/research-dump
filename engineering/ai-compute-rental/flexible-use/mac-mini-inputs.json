@@ -1,0 +1,65 @@
+{
+  "snapshot_date": "2026-12-10",
+  "hours_per_year": "8760",
+  "electricity_eur_per_kwh_gross": "0.2994",
+  "usd_per_eur_frozen": "1.0855",
+  "vat_fraction_for_arithmetic_comparison": "0.19",
+  "availability_hours_per_day": [12, 24],
+  "paid_fraction_of_availability": [0, 0.10, 0.25, 0.50, 0.65],
+  "monthly_maintenance_allowance_eur": [0, 10, 60],
+  "power_models": ["weighted_active_idle", "max_throughout_window"],
+  "hardware": {
+    "m6_32_512": {
+      "label": "M6 12 CPU / 12 GPU, 32 GB / 512 GB",
+      "capital_eur_gross": "1709",
+      "price_components_eur_gross": {"base_16gb_256gb": "1049", "ram_to_32gb": "440", "ssd_to_512gb": "220"},
+      "illustrative_active_w": "40",
+      "idle_w_reference": "4",
+      "max_w_reference": "70",
+      "apple_power_test_configuration": "M6, 16 GB / 256 GB; different RAM/SSD from priced model"
+    },
+    "m5pro_18_64_1tb": {
+      "label": "M5 Pro 18 CPU / 20 GPU, 64 GB / 1 TB",
+      "capital_eur_gross": "3649",
+      "price_components_eur_gross": {"base_15cpu_24gb_512gb": "1999", "cpu_to_18": "220", "ram_to_64gb": "1100", "ssd_to_1tb": "330"},
+      "illustrative_active_w": "80",
+      "idle_w_reference": "6",
+      "max_w_reference": "145",
+      "apple_power_test_configuration": "M5 Pro, 64 GB / 8 TB; different SSD from priced model, CPU option not specified on power page"
+    }
+  },
+  "job_classes": {
+    "macos_8cpu_16gb": {"host_usd_per_paid_job_hour": "1.08", "label": "macOS 8 CPU / 16 GB"},
+    "macos_12cpu_32gb": {"host_usd_per_paid_job_hour": "2.16", "label": "macOS 12 CPU / 32 GB"},
+    "linux_4cpu_16gb": {"host_usd_per_paid_job_hour": "0.135", "label": "Linux 4 CPU / 16 GB"},
+    "linux_8cpu_32gb": {"host_usd_per_paid_job_hour": "0.27", "label": "Linux 8 CPU / 32 GB"}
+  },
+  "cases": [
+    {"id": "m6_one_macos_small", "hardware": "m6_32_512", "job_class": "macos_8cpu_16gb", "headline": true},
+    {"id": "pro_one_macos_large", "hardware": "m5pro_18_64_1tb", "job_class": "macos_12cpu_32gb", "headline": true},
+    {"id": "pro_one_macos_small", "hardware": "m5pro_18_64_1tb", "job_class": "macos_8cpu_16gb", "headline": false},
+    {"id": "m6_one_linux_small", "hardware": "m6_32_512", "job_class": "linux_4cpu_16gb", "headline": false},
+    {"id": "pro_one_linux_small", "hardware": "m5pro_18_64_1tb", "job_class": "linux_4cpu_16gb", "headline": false},
+    {"id": "pro_one_linux_large", "hardware": "m5pro_18_64_1tb", "job_class": "linux_8cpu_32gb", "headline": false}
+  ],
+  "sources": {
+    "price": "https://www.apple.com/de/shop/buy-mac/mac-mini",
+    "specifications": "https://www.apple.com/de/mac-mini/specs/",
+    "power": "https://support.apple.com/de-de/103253",
+    "november_host_rates": "https://docs.darkbloom.dev/provider/sandbox-hosting",
+    "setup_and_planner": "https://docs.darkbloom.dev/provider/sandbox-setup",
+    "current_rates": "https://docs.darkbloom.dev/billing/pricing",
+    "macos_license": "https://www.apple.com/legal/sla/docs/macOSGoldenGate.pdf",
+    "baseline_tariff_and_fx": "../data/inputs.json"
+  },
+  "provenance": {
+    "price": "Selected options and exact totals observed in live official Apple Germany configurator on 2026-12-10, not extracted from static search text. Both include default 2.5 Gbit Ethernet; no paid apps, trade-in, education discount or AppleCare. No cart or checkout actions.",
+    "rates": "Conditional November 2026 published host examples, already after the platform share; do not deduct 10% again. Current rates, class definitions, eligibility, resource allocation, jobs and cash payout remain unverified.",
+    "power": "40 W / 80 W active are illustrative whole-machine assumptions, not measurements. Apple publishes wall-measured 4/70 W for M6 16 GB/256 GB and 6/145 W for M5 Pro 64 GB/8 TB. Idle and maximum references therefore also require validation on the priced machines. Maximum sensitivity holds the reference max throughout the offered window, not a representative workload or universal upper bound.",
+    "maintenance": "EUR 0, 10 and 60 per month are sensitivity allowances, not observed maintenance bills, measured labor or service quotes. Avoid double counting if later adding the same actual costs.",
+    "model_scope": "Each case assumes exactly one hypothetical admitted job slot. Never sum cases or infer hardware qualification. No inference income or concurrent second job is counted. Paid fraction is paid job-hours / offered clock-hours, not CPU utilization or a demand forecast. Unpaid queue, boot, teardown and drain consume the offered window. The weighted case assumes active watts only during paid time and idle watts for all other offered hours; real unpaid compute can increase cost.",
+    "capital_policy": "Gross purchase price is the default recovery target. Arithmetic net = gross / 1.19 is a separate comparison, not a VAT refund assumption; gross electricity is unchanged in both comparisons.",
+    "exclusions": "No growth, resale, income taxes, VAT refund, discounting, extra internet, additional cooling, one-off setup costs or payout/FX fees are estimated. Fixed household electricity charge is excluded. Power outside the offered window is excluded from this incremental model, not assumed physically zero. Unmodelled costs reduce the result.",
+    "gates": "Current planner and CPU/RAM reserves, genuinely free SSD space for VM images/clones/cache, admission/waitlist, paid demand, payout setup, interruptions/drain and the platform's basis under the macOS license all require verification. 32/64 GB configurations do not establish eligibility. The earnings year starts after admission, not on purchase date."
+  }
+}

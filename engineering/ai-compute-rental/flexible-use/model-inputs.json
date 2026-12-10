@@ -1,0 +1,90 @@
+{
+  "snapshot_date": "2026-12-10",
+  "baseline_file": "../data/inputs.json",
+  "free_hours_per_day": [
+    8,
+    12,
+    16,
+    24
+  ],
+  "paid_fraction_of_free_capacity": [
+    0.25,
+    0.5,
+    0.65,
+    0.75,
+    1.0
+  ],
+  "cash_policy": {
+    "taxes_vat_refunds_resale": "Excluded; PGX invoice VAT basis remains unverified",
+    "outside_window_power": "Excluded as personal-use electricity; no claim that the machine is off",
+    "standing_charge": "Existing household charge excluded from incremental economics",
+    "payout_fees": "Zero in base examples, unknown until payout setup; additional fees reduce results",
+    "window_definition": "The complete free period includes shutdown/drain; reserve enough time for accepted work to finish",
+    "occupancy_definition": "Paid unit-hours / free-window unit-hours, not GPU utilization or a demand forecast"
+  },
+  "pgx": {
+    "source": "https://gpuwerk.com/rent-out-your-spark/requirements/",
+    "rate_source": "Baseline renter USD 0.79 times standard host share 0.70 = USD 0.553/node-hour",
+    "power_source": "Baseline unmeasured 40 W idle / 150 W active per node, inside free windows only",
+    "comparator_only": "Using GPUwerk's price in limited windows is economic comparison, not a claim its contract permits this workflow"
+  },
+  "mac_ci": {
+    "host_usd_per_slot_hour_small": "1.08",
+    "host_usd_per_slot_hour_large": "2.16",
+    "window_power_w": "200",
+    "cases": [
+      {
+        "name": "one_small",
+        "slots": 1,
+        "class": "small"
+      },
+      {
+        "name": "two_small",
+        "slots": 2,
+        "class": "small"
+      },
+      {
+        "name": "two_large_conditional",
+        "slots": 2,
+        "class": "large"
+      }
+    ],
+    "price_date": "2026-11; current signed-in rates not retrieved",
+    "price_source": "https://docs.darkbloom.dev/provider/sandbox-hosting",
+    "setup_source": "https://docs.darkbloom.dev/provider/sandbox-setup",
+    "current_rates_source": "https://docs.darkbloom.dev/billing/pricing",
+    "apple_license_source": "https://www.apple.com/legal/sla/docs/macOSGoldenGate.pdf",
+    "notes": [
+      "Rates already include platform's 10% share; do not deduct it again",
+      "Use 200 W for the whole Mac throughout each free window, including unpaid time; illustrative, unmeasured and not a universal upper bound",
+      "No simultaneous Linux job or inference revenue is counted",
+      "Two large jobs require actual scheduler/resource approval; the owner cannot assume all jobs use this higher rate",
+      "Set Linux slots to zero for these Mac-only cases; disable 24 h agent sessions to keep the CI execution limit at 60 min; resource release can also require boot/teardown time",
+      "CI queue/boot/teardown are unpaid and reduce paid occupancy",
+      "Marketplace admission, actual jobs, payout and licensing permission are unresolved gates, not financial assumptions",
+      "Public sandbox activity retrieved 2026-12-10 establishes executed task totals, not paid per-host occupancy. Current public workflows also use 4-core shapes with unverified current rates; do not assign them the November 8-core rate."
+    ]
+  },
+  "pearl": {
+    "gross_usd_per_node_year_at_24h": "572.09",
+    "wall_power_w": "140",
+    "fee_fractions": [
+      0,
+      0.03
+    ],
+    "source": "https://pool.kryptex.com/device/gpu/nvidia/nvidia-spark",
+    "provenance": "Retrieved 2026-12-10; page dated 10/12/2026, 120 TH/s, annual revenue USD 572.09. Website default profit is not used. Fee inclusion unclear, so 0% and 3% are separate sensitivities",
+    "notes": "Snapshot held constant for a full year, not a forecast of coin price/network difficulty or confirmed receipts. Page lists both 140 W and contradictory 1100 W hardware metadata; 140 W remains an unmeasured scenario"
+  },
+  "project": {
+    "price_eur": "2500",
+    "platform_fee_fraction": "0.15",
+    "direct_cost_eur": "100",
+    "owner_hours": "25",
+    "owner_hour_value_eur": "60",
+    "status": "Hypothetical project offer and owner opportunity-cost assumptions, not a verified job or market quote",
+    "direct_cost_scope": "All project-specific cash costs, including power; do not add free-window electricity to this separate case",
+    "fee_source": "https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee",
+    "fee_note": "15% chosen as scenario; an actual contract's disclosed fee must replace it"
+  }
+}
