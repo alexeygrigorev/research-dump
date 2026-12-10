@@ -1,0 +1,126 @@
+{
+  "research_date_berlin": "2026-12-11",
+  "purpose": "Curated public aggregate evidence; no personal account, wallet, NFT or worker identifiers",
+  "limitations": [
+    "Platform-reported activity is not independently audited demand.",
+    "Network totals are not a PGX revenue forecast.",
+    "Completion events are not guaranteed unique paid customer orders.",
+    "Connected/work counters must not be interpreted as one host utilization.",
+    "A momentary queue is not sustained unmet demand.",
+    "No monetary-looking render-credit counters are used as realized income."
+  ],
+  "complete_utc_day": {
+    "date": "2026-12-09",
+    "source": "https://api.sogni.ai/v1/analytics/day?date=2026-12-09&network=fast",
+    "retrieved_utc": "2026-12-10T23:05:39.168203+00:00",
+    "response_sha256": "f9b1727acb9ad4f0175787d4a9793bca3024e9096b33edf659fa04277b15c913",
+    "selected_counters": {
+      "jobCompleteWorker": "444108",
+      "subscriptionJobCompleteWorker": "403155",
+      "jobErrorWorker": "829",
+      "connectedSecWorker": "40184587",
+      "workSecWorker": "28630105",
+      "modelSwitchSecWorker": "1174461.4",
+      "primingSecWorker": "1398",
+      "testJobSecWorker": "129971",
+      "routineCooldownSecWorker": "762225",
+      "penaltyCooldownSecWorker": "75214",
+      "llmCompleteWorker": "87967"
+    }
+  },
+  "model_demand": {
+    "source": "https://api.sogni.ai/v1/model-demand?network=fast",
+    "retrieved_utc": "2026-12-10T23:06:52.374360+00:00",
+    "response_sha256": "a143f7fcd781416868db49edc845d97037d5dde925846f7e2ae5f38e7b799b5c",
+    "model_rows": 220,
+    "sums_across_model_rows": {
+      "jobsActive": 400,
+      "jobsQueued": 103,
+      "jobsWaitingForWorker": 29,
+      "jobsConcurrencyLimited": 71,
+      "jobsQueuedOther": 3
+    },
+    "selected_models": [
+      {
+        "id": "deepseek-v4-flash-vision-exp-dspark-1m",
+        "name": "DeepSeek V4 Flash Vision Exp (D-Spark FP8, 1M)",
+        "sid": 511,
+        "mediaType": "text",
+        "networks": {
+          "fast": {
+            "workersReady": 9,
+            "workersLoaded": 9,
+            "jobsActive": 16,
+            "jobsQueued": 0,
+            "jobsWaitingForWorker": 0,
+            "jobsConcurrencyLimited": 0,
+            "jobsQueuedOther": 0
+          }
+        }
+      },
+      {
+        "id": "krea2_identity_edit_v1_2",
+        "name": "Krea 2 Identity Edit",
+        "sid": 461,
+        "mediaType": "image",
+        "networks": {
+          "fast": {
+            "workersReady": 178,
+            "workersLoaded": 67,
+            "jobsActive": 60,
+            "jobsQueued": 34,
+            "jobsWaitingForWorker": 16,
+            "jobsConcurrencyLimited": 18,
+            "jobsQueuedOther": 0
+          }
+        }
+      },
+      {
+        "id": "krea2_turbo_fp8_scaled",
+        "name": "Krea 2 Turbo",
+        "sid": 455,
+        "mediaType": "image",
+        "networks": {
+          "fast": {
+            "workersReady": 169,
+            "workersLoaded": 32,
+            "jobsActive": 21,
+            "jobsQueued": 5,
+            "jobsWaitingForWorker": 4,
+            "jobsConcurrencyLimited": 1,
+            "jobsQueuedOther": 0
+          }
+        }
+      }
+    ]
+  },
+  "spark_release": {
+    "source": "https://api.sogni.ai/v1/worker/releases",
+    "retrieved_utc": "2026-12-10T23:06:57.277644+00:00",
+    "response_sha256": "58a557ca83d15a4ede8400a5ac88ecca1093d01edeefa4d126dfbbb62cd883ca",
+    "record": {
+      "imageType": "comfy",
+      "latestVersion": "1.0.211-spark",
+      "digest": "sha256:65d74462888c02134d9cfe75b99b65674fa45798c58aa51695d95d835bb11655",
+      "directUpgrade": true,
+      "source": "docker-hub",
+      "repository": "sogni/comfy-worker-spark",
+      "releasedAt": "2026-09-09T23:05:16.105263Z",
+      "stale": false
+    }
+  },
+  "mint_page_observation": {
+    "source": "https://nft.sogni.ai/",
+    "observed_date_berlin": "2026-12-11",
+    "method": "Read-only live public page rendered in connected browser",
+    "mints_left_displayed": 0,
+    "alternative_links_displayed": [
+      "waitlist",
+      "OpenSea"
+    ],
+    "current_new_mint_price_verified": false,
+    "upgrade_fee_verified": false,
+    "wallet_connected": false,
+    "interpretation": "New mint supply unavailable at observation. Secondary transfer eligibility, total cost and future availability unverified."
+  }
+}

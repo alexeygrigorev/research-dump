@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "research_date": "2026-12-11",
+  "timezone": "Europe/Berlin",
+  "scope": "Automatic paid compute dispatch for owner-controlled Lenovo PGX GB10 and Apple Silicon hardware",
+  "actions_taken": [
+    "public-source research",
+    "read-only public aggregate API calls"
+  ],
+  "actions_not_taken": [
+    "account creation",
+    "wallet connection",
+    "license purchase",
+    "worker installation",
+    "third-party contact"
+  ],
+  "forecast_policy": "Unknown revenue is null, never an assumed zero or a marketing rate transferred from another GPU.",
+  "candidates": [
+    {
+      "id": "sogni_comfy_spark",
+      "name": "Sogni Comfy Spark",
+      "decision": "strong_technical_lead_license_gated",
+      "pgx_fit": "Dedicated GB10/Linux ARM64 image; Lenovo-branded admission untested",
+      "mac_fit": "Use separate Mac route",
+      "payout": "SOGNI per eligible ordinary job; optional monthly pool in USDC on Base",
+      "owner_reclaim": "Stop supported; ordinary stop is not verified to drain current job",
+      "sources": [
+        "https://docs.sogni.ai/run-a-worker/fast-worker/release-notes/comfy-worker-spark/",
+        "https://docs.sogni.ai/run-a-worker/fast-worker/running-sogni-fast-worker-locally/",
+        "https://docs.sogni.ai/run-a-worker/fast-worker/subscription-payouts/",
+        "https://docs.sogni.ai/rewards/nfts/"
+      ],
+      "dispatch": "Automatic qualified-model assignments",
+      "entry_cost": {
+        "paid_worker_nft": true,
+        "current_mint_price_eur": null,
+        "upgrade_cost_eur": null,
+        "required_nfts_per_concurrent_single_gpu_worker": 1,
+        "new_mints_available_observed": 0,
+        "mint_observation_date_berlin": "2026-12-11",
+        "mint_source": "https://nft.sogni.ai/",
+        "secondary_active_trait_asking_prices_eth": [
+          0.09,
+          0.1
+        ],
+        "secondary_two_listings_displayed_total_usd": 281.54,
+        "secondary_gas_and_fees_verified": false,
+        "secondary_active_trait_is_not_admission_proof": true,
+        "secondary_source": "https://opensea.io/collection/sogni-prospect-worker",
+        "excluded_blacklisted_asking_price_eth": 0.0097
+      },
+      "demand_evidence": "Public aggregate activity and model-demand APIs; no individual GB10 income sample",
+      "cash_earnings_forecast_eur_per_month": null,
+      "agent_role": [
+        "monitor API and hardware",
+        "bounded recovery",
+        "respect personal-use reservations",
+        "daily accrued/finalized/paid report"
+      ],
+      "remaining_gates": [
+        "eligible license transfer/admission: zero new mints, secondary active-trait asking prices 0.09 and 0.10 ETH",
+        "exact Lenovo acceptance",
+        "current license quote and upgrade rules",
+        "account USDC payout activation",
+        "verified drain behavior",
+        "actual kWh and income",
+        "complete payout cycle"
+      ]
+    },
+    {
+      "id": "sogni_mac",
+      "name": "Sogni Studio Pro Worker Mode",
+      "decision": "conditional_pilot_existing_mac",
+      "pgx_fit": "Not applicable",
+      "mac_fit": "Native Apple Silicon route; exact M5 and model eligibility require verification",
+      "payout": "SOGNI ordinary jobs; optional subscription USDC pool",
+      "owner_reclaim": "UI disconnect; preservation of in-flight jobs needs observation",
+      "sources": [
+        "https://docs.sogni.ai/run-a-worker/studio-pro-worker-mode/",
+        "https://docs.sogni.ai/sogni-create/studio-pro/",
+        "https://docs.sogni.ai/run-a-worker/fast-worker/subscription-payouts/",
+        "https://blog.sogni.ai/blogs/run-a-sogni-fast-worker/",
+        "https://www.sogni.ai/super-apps"
+      ],
+      "dispatch": "Automatic jobs for installed models",
+      "entry_cost": {
+        "fast_worker_nft_required": false,
+        "no_nft_explicit_primary_source": "https://blog.sogni.ai/blogs/run-a-sogni-fast-worker/",
+        "application_directory_free_download_listing": "https://www.sogni.ai/super-apps"
+      },
+      "cash_earnings_forecast_eur_per_month": null,
+      "recommend_new_mac_mini_purchase": false,
+      "remaining_gates": [
+        "measured Mac job frequency and revenue",
+        "recovery without manual UI interaction",
+        "payout availability and realization"
+      ]
+    },
+    {
+      "id": "sogni_deepseek_pair",
+      "name": "Sogni DeepSeek V4 Flash Spark pair",
+      "decision": "secondary_conditional_pilot",
+      "pgx_fit": "Explicit two-DGX-Spark recipe; exact Lenovo pair unverified",
+      "mac_fit": "Not applicable",
+      "payout": "Token-paid jobs plus optional monthly subscription pool",
+      "owner_reclaim": "Both machines occupied; stop/start provided but no verified request drain",
+      "sources": [
+        "https://docs.sogni.ai/run-a-worker/fast-worker/dgx-spark-deepseek-pair/",
+        "https://api.sogni.ai/v1/model-demand?network=fast"
+      ],
+      "dispatch": "One worker represents the pair",
+      "entry_cost": {
+        "worker_nfts_for_pair": 1,
+        "current_mint_price_eur": null,
+        "new_mints_available_observed": 0,
+        "mint_observation_date_berlin": "2026-12-11",
+        "mint_source": "https://nft.sogni.ai/",
+        "secondary_gas_and_fees_verified": false,
+        "secondary_active_trait_is_not_admission_proof": true,
+        "secondary_source": "https://opensea.io/collection/sogni-prospect-worker",
+        "excluded_blacklisted_asking_price_eth": 0.0097,
+        "shared_market_inventory_observation": {
+          "active_trait_asking_prices_eth": [
+            0.09,
+            0.1
+          ],
+          "two_listing_total_displayed_usd": 281.54,
+          "inventory_only_not_route_entry_cost": true
+        },
+        "conditional_lowest_single_active_listing_eth": 0.09,
+        "conditional_lowest_single_active_listing_displayed_usd": 133.44,
+        "route_requires_only_one_eligible_nft": true
+      },
+      "cash_earnings_forecast_eur_per_month": null,
+      "demand_evidence": "Snapshot showed 9 ready workers, 16 active requests, zero waiting; no payout sample",
+      "remaining_gates": [
+        "eligible license transfer/admission: zero new mints, secondary active-trait asking prices 0.09 and 0.10 ETH",
+        "Lenovo admission",
+        "both-device personal-use cost",
+        "settled income",
+        "restart and drain measurements"
+      ]
+    },
+    {
+      "id": "nunet",
+      "name": "NuNet",
+      "decision": "watch_resolve_version_and_payment_evidence",
+      "pgx_fit": "ARM binaries available; no tested GB10 paid workload demonstrated",
+      "mac_fit": "Native DMS provider restriction conflicts with broader appliance documentation",
+      "payout": "Current homepage/appliance claim NTX payments; stale DMS reference says not implemented",
+      "owner_reclaim": "Offboarding exists; active-contract withdrawal behavior unverified",
+      "sources": [
+        "https://www.nunet.io/",
+        "https://docs.nunet.io/appliance/about/",
+        "https://docs.nunet.io/reference/dms/device-management-service/",
+        "https://docs.nunet.io/appliance/install/",
+        "https://docs.nunet.io/reference/dms/device-management-service/docs/onboarding/",
+        "https://www.nunet.io/technology"
+      ],
+      "dispatch": "Protocol matching and contracts",
+      "cash_earnings_forecast_eur_per_month": null,
+      "remaining_gates": [
+        "released-version reconciliation",
+        "GB10 execution and memory reporting",
+        "paid demand available to a home node",
+        "first realized payout",
+        "contract withdrawal terms"
+      ]
+    },
+    {
+      "id": "nosana",
+      "name": "Nosana",
+      "decision": "exclude_current_architecture",
+      "pgx_fit": "Host service requires x86-64 Linux",
+      "mac_fit": "Unsupported provider architecture",
+      "payout": "NOS network rewards; not modeled for unsupported hardware",
+      "owner_reclaim": "Not assessed after architecture gate",
+      "sources": [
+        "https://learn.nosana.com/hosts/host-service.html"
+      ],
+      "dispatch": "Managed host service exists",
+      "blocking_gate": "Documented x86-64 requirement"
+    },
+    {
+      "id": "golem",
+      "name": "Golem",
+      "decision": "exclude_current_architecture",
+      "pgx_fit": "Provider FAQ excludes ARM",
+      "mac_fit": "Apple Silicon/macOS excluded",
+      "payout": "GLM; test tokens have no earnings value",
+      "owner_reclaim": "Not assessed after architecture gate",
+      "sources": [
+        "https://docs.golem.network/docs/providers/provider-faq"
+      ],
+      "blocking_gate": "Documented Linux x86-64 requirement"
+    },
+    {
+      "id": "fluence",
+      "name": "Fluence",
+      "decision": "exclude_supplier_profile",
+      "pgx_fit": "Documented AMD/Intel server and datacenter path",
+      "mac_fit": "Not a Mac provider path",
+      "payout": "Commercial compute supply payments; not modeled",
+      "owner_reclaim": "Dedicated infrastructure obligations",
+      "sources": [
+        "https://fluence.dev/docs/connect_servers/overview"
+      ],
+      "blocking_gate": "Tier 3/4 datacenter and server/network requirements"
+    },
+    {
+      "id": "hyperbolic",
+      "name": "Hyperbolic suppliers",
+      "decision": "commercial_lead_only",
+      "pgx_fit": "No self-service home GB10 acceptance established",
+      "mac_fit": "No paid Mac worker route established",
+      "payout": "Negotiated commercial terms",
+      "owner_reclaim": "Interruptibility must be agreed in supplier terms",
+      "sources": [
+        "https://www.hyperbolic.ai/suppliers"
+      ],
+      "blocking_gate": "Supplier qualification and integration; no exact-device proof"
+    },
+    {
+      "id": "prime_intellect",
+      "name": "Prime Intellect",
+      "decision": "no_verified_home_worker_program",
+      "pgx_fit": "Current partner infrastructure is not automatic PGX admission",
+      "mac_fit": "No paid Mac worker route established",
+      "payout": "No home-worker payout evidence found",
+      "owner_reclaim": "Contract-dependent",
+      "sources": [
+        "https://www.primeintellect.ai/blog/prime-edge",
+        "https://www.primeintellect.ai/blog/intellect-1"
+      ],
+      "blocking_gate": "Open research contribution does not imply paid supply program"
+    },
+    {
+      "id": "aethir",
+      "name": "Aethir Cloud Host",
+      "decision": "poor_fit_for_flexible_home_use",
+      "pgx_fit": "No GB10/location approval established",
+      "mac_fit": "No Apple GPU approval established",
+      "payout": "ATH staking/rewards plus service economics",
+      "owner_reclaim": "Service obligations and potential penalties",
+      "sources": [
+        "https://docs.aethir.com/aethir-cloud/aethir-cloud-host/cloud-host-portal-guide/get-started"
+      ],
+      "blocking_gate": "Approval, activation stake and service commitments"
+    },
+    {
+      "id": "computehorde",
+      "name": "ComputeHorde / Bittensor SN12",
+      "decision": "poor_fit_no_gb10_executor_proof",
+      "pgx_fit": "No documented GB10 executor class",
+      "mac_fit": "No Apple executor class established",
+      "payout": "Competitive Bittensor economics; organic-work collateral and slashing",
+      "owner_reclaim": "Accepted work and collateral obligations",
+      "sources": [
+        "https://github.com/backend-developers-ltd/ComputeHorde"
+      ],
+      "subnet_id": 12,
+      "blocking_gate": "Hardware class plus miner operations/collateral"
+    },
+    {
+      "id": "akash",
+      "name": "Akash",
+      "decision": "existing_watch_list",
+      "pgx_fit": "ARM mention and x86 setup wording conflict; exact GB10 acceptance unproven",
+      "mac_fit": "Not a native macOS GPU route",
+      "payout": "Escrow-funded tenant leases",
+      "owner_reclaim": "Lease continuity applies; auto-bidding is not arbitrary preemption",
+      "sources": [
+        "https://akash.network/use-cases/providers/"
+      ],
+      "blocking_gate": "Exact provider compatibility and workload continuity"
+    },
+    {
+      "id": "lilypad",
+      "name": "Lilypad",
+      "decision": "exclude_current_commercial_income",
+      "pgx_fit": "Old operator guides insufficient",
+      "mac_fit": "Not established",
+      "payout": "No verified current commercial payout program",
+      "owner_reclaim": "Not applicable",
+      "sources": [
+        "https://blog.lilypad.tech/lilypad-announces-closure"
+      ],
+      "blocking_gate": "Company closure announced effective 2025-09-30; surviving code is not an income commitment"
+    },
+    {
+      "id": "bacalhau",
+      "name": "Bacalhau / generic DCN",
+      "decision": "tooling_not_existing_customer_stream",
+      "pgx_fit": "Runtime fit alone does not provide paid assignments",
+      "mac_fit": "Runtime fit alone does not provide paid assignments",
+      "payout": "Payment-network building blocks, no established public host income here",
+      "owner_reclaim": "Determined by network built on tooling",
+      "sources": [
+        "https://github.com/bacalhau-project/generic-dcn"
+      ],
+      "blocking_gate": "Orchestration framework is not a paying customer pool"
+    }
+  ],
+  "sogni_subscription_payout_terms": {
+    "checked_date_berlin": "2026-12-11",
+    "currency": "USDC",
+    "network": "Base",
+    "minimum_usdc": 1,
+    "timing": "Approximately 30 days after the end of each UTC calendar month",
+    "wallet_activation_hours": 24,
+    "availability_gate": "Some accounts may still show USDC payouts coming soon",
+    "sources": [
+      "https://docs.sogni.ai/run-a-worker/fast-worker/subscription-payouts/",
+      "https://docs.sogni.ai/pricing/unlimited-plan-details/"
+    ],
+    "current_pages_agree_on_timing": true
+  },
+  "sogni_license_evidence_files": [
+    "sogni-license-check.md",
+    "sogni-license-check.json"
+  ]
+}

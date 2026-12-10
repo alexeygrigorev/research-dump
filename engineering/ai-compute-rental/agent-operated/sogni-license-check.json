@@ -1,0 +1,79 @@
+{
+  "research_date": "2026-12-11",
+  "timezone": "Europe/Berlin",
+  "recorded_at": "2026-12-11T00:15:56+01:00",
+  "observation_type": "public_read_only_snapshot_not_executable_quote",
+  "primary_mint": {
+    "url": "https://nft.sogni.ai/",
+    "method": "fully_loaded_public_browser_ui",
+    "mints_available": 0,
+    "current_mint_price_eth": null,
+    "paid_not_free": true,
+    "payment_network": "Base",
+    "payment_currency": "ETH",
+    "gas_additional": true,
+    "refundable_deposit_established": false
+  },
+  "secondary_market": {
+    "url": "https://opensea.io/collection/sogni-prospect-worker",
+    "method": "public_web_retrieval_of_collection_and_item_pages",
+    "chain": "Base",
+    "official_contract": "0x1b228dbb1989b96d6fe989822ee25b979812da29",
+    "listed_count_displayed": 3,
+    "listings": [
+      {
+        "token_id": 141,
+        "asking_price_eth": 0.0097,
+        "displayed_item_page_usd": 14.38,
+        "status_trait": "blacklisted",
+        "usable_entry_cost_candidate": false,
+        "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/141"
+      },
+      {
+        "token_id": 978,
+        "asking_price_eth": 0.09,
+        "displayed_item_page_usd": 133.44,
+        "status_trait": "active",
+        "usable_entry_cost_candidate": "conditional_not_admission_verified",
+        "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/978"
+      },
+      {
+        "token_id": 470,
+        "asking_price_eth": 0.1,
+        "displayed_item_page_usd": 148.1,
+        "status_trait": "active",
+        "usable_entry_cost_candidate": "conditional_not_admission_verified",
+        "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/470"
+      }
+    ],
+    "lowest_active_asking_price_eth": 0.09,
+    "two_observed_active_listings_total_eth": 0.19,
+    "two_observed_active_listings_displayed_usd_sum": 281.54,
+    "illustrative_baseline_usd_per_eur": 1.0855,
+    "two_observed_active_listings_illustrative_eur": 259.3643482266237,
+    "gas_and_marketplace_charges_included": false,
+    "upgrade_cost_included": false,
+    "admission_or_upgrade_entitlement_verified": false,
+    "collection_floor_warning": "The displayed 0.0097 ETH floor is token 141 with a blacklisted status trait, not a usable-entry-cost quote."
+  },
+  "license_rules": {
+    "one_unique_token_per_concurrently_running_worker": true,
+    "one_account_can_hold_multiple_tokens": true,
+    "two_independent_pgx_workers_token_count": 2,
+    "documented_two_spark_single_worker_exception_token_count": 1,
+    "fast_worker_upgrade_current_cost": null,
+    "secondary_listing_upgrade_entitlement": "not_established",
+    "mac_studio_pro_worker_mode_requires_nft": false,
+    "mac_no_nft_source": "https://blog.sogni.ai/blogs/run-a-sogni-fast-worker/"
+  },
+  "primary_sources": [
+    "https://nft.sogni.ai/",
+    "https://docs.sogni.ai/token-overview/",
+    "https://docs.sogni.ai/run-a-worker/fast-worker/fast-worker-faq/",
+    "https://docs.sogni.ai/rewards/nfts/",
+    "https://docs.sogni.ai/run-a-worker/fast-worker/dgx-spark-deepseek-pair/",
+    "https://blog.sogni.ai/blogs/run-a-sogni-fast-worker/",
+    "https://opensea.io/collection/sogni-prospect-worker"
+  ],
+  "external_mutations_performed": []
+}

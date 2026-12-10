@@ -2,6 +2,8 @@
 
 Snapshot: 2026-12-10. Follow-up to [the rental research](README.md). Screening, not verified earnings or an instruction to install software. No new hardware, wallets, accounts or services were activated.
 
+**Latest review, 11 December:** [passive and agent-operated alternatives](agent-operated/README.md) extends this screen with Sogni's explicit GB10/Mac workers, actual activity and license checks, NEAR/Apify/Adobe, more specialized networks, and daily-supervision economics. Use its ranking for the owner's current request; historical screening estimates below are not verified earnings.
+
 ## Follow-up: owner-controlled availability
 
 The [new flexible-use review](flexible-use/README.md) supersedes the priority ranking below for the owner's clarified pause/resume requirement. It adds paid macOS CI scenarios and real project evidence, confirms Katara's current Linux ARM serving-profile blocker, updates Pearl with vendor-documented GB10 support, and downgrades generic Bittensor income expectations. The [Mac mini addition](flexible-use/mac-mini.md) evaluates a cheaper purchase, actual class admission, public activity and how passive operation really is. The earlier hourly/project/token figures below remain screening assumptions; use the [new results](flexible-use/results.md) for limited availability and explicit owner labor.

@@ -2,13 +2,14 @@
 
 **Research snapshot: 10 December 2026.** The owner already has two Lenovo ThinkStation PGX/GB10 machines and has ordered a Mac Studio M5 Ultra. The goal is to offset ownership cost while preserving occasional personal use. This folder contains verified inputs, a review of **20 services / 22 participation routes**, sources, corrected scenario calculations and an actionable pilot plan.
 
-**Updated decision for owner-controlled use:** the [flexible-use follow-up](flexible-use/README.md) supersedes the initial dedicated-machine ranking. Prioritize a request-draining Mac pilot and bounded engineering projects; investigate paid macOS CI only after admission, concurrency, current pricing and licensing questions are resolved. GPUwerk remains a comparator for a PGX intentionally dedicated to rental. No verified passive route combines arbitrary interruptions with full one-year recovery.
+**Latest follow-up, 11 December: [agents operating the machines with one daily owner review](agent-operated/README.md).** It adds Sogni's explicit GB10/ARM64 and native Mac workers, checks actual network activity and license availability, investigates NEAR/Apify agent income, and models owner attention as well as electricity. This latest ranking builds on the [flexible-use follow-up](flexible-use/README.md); both supersede the initial dedicated-machine ranking for an owner who wants personal access. GPUwerk remains a comparator for a PGX intentionally dedicated to rental. No verified passive route combines arbitrary interruptions with full one-year recovery.
 
 ## Start here
 
 | File | What it contains |
 | --- | --- |
-| [Latest: flexible use and one-year targets](flexible-use/README.md) | Revised priorities, interruption rules, Mac CI scenarios, project work and a measured owner-priority pilot |
+| [Latest: passive and agent-operated opportunities](agent-operated/README.md) | Broader compute/task/catalogue screen, Sogni license and demand checks, NEAR/Apify, daily controller and owner-time economics |
+| [Flexible use and one-year targets](flexible-use/README.md) | Interruption rules, Mac CI scenarios, project work and a measured owner-priority pilot |
 | [Mac mini: cheaper capital, passive-income limits](flexible-use/mac-mini.md) | Exact German configurations, job-class admission, current activity, power, conditional payback and operating effort |
 | [Inputs and provenance](inputs-and-provenance.md) | All relevant user-supplied prices, Mac order, GASAG contract, current setup and explicit assumptions |
 | [PGX providers](providers/pgx.md) | GPUwerk, Primcast, ServerRoom, Vast, RentGPUPower and screened alternatives |

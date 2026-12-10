@@ -1,0 +1,802 @@
+{
+  "research_date_berlin": "2026-12-11",
+  "purpose": "Navigation index of public source links cited in this addition; evidence strength and retrieval limits remain in each report. Not an earnings dataset or a claim that every link establishes paid admission.",
+  "source_count": 110,
+  "sources": [
+    {
+      "url": "https://akash.network/use-cases/providers/",
+      "domain": "akash.network",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://antseed.com/colony/",
+      "domain": "antseed.com",
+      "cited_in": [
+        "README.md",
+        "antseed-exact-fit.md",
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://antseed.com/docs/faq/",
+      "domain": "antseed.com",
+      "cited_in": [
+        "antseed-exact-fit.md"
+      ]
+    },
+    {
+      "url": "https://api.sheepit-renderfarm.com/faq",
+      "domain": "api.sheepit-renderfarm.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://api.sogni.ai/v1/analytics/day?date=2026-12-09&network=fast",
+      "domain": "api.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://api.sogni.ai/v1/model-demand?network=fast",
+      "domain": "api.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://api.sogni.ai/v1/worker/releases",
+      "domain": "api.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://apify.com/jeggy/document-to-markdown",
+      "domain": "apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://apify.com/tinplatelabs/transcriber",
+      "domain": "apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://apify.com/vancura/docling",
+      "domain": "apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://basedagents.ai/about",
+      "domain": "basedagents.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://blog.lilypad.tech/lilypad-announces-closure",
+      "domain": "blog.lilypad.tech",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://blog.sogni.ai/blogs/run-a-sogni-fast-worker/",
+      "domain": "blog.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://blog.sogni.ai/blogs/what-a-gpu-earns-on-sogni/",
+      "domain": "blog.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://blog.thetatoken.org/how-to-add-your-gpu-to-theta-edgecloud/",
+      "domain": "blog.thetatoken.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://dispersed.com/node-operator-terms-of-service",
+      "domain": "dispersed.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.aethir.com/aethir-cloud/aethir-cloud-host/cloud-host-portal-guide/get-started",
+      "domain": "docs.aethir.com",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/academy/build-and-publish/how-to/actorization",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/actors/monetize/monthly-payouts",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/actors/monetize/pay-per-event",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "README.md",
+        "economics.md",
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/actors/publishing",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/api/client/js/reference/2/interface/ActorStartOptions",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/legal/store-publishing-terms-and-conditions",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/sdk/js/docs/next/upgrading/upgrading-to-v4",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/sdk/js/reference/next/class/ChargingManager",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.apify.com/sdk/js/reference/next/interface/ApifyEnv",
+      "domain": "docs.apify.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://docs.golem.network/docs/providers/provider-faq",
+      "domain": "docs.golem.network",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.livepeer.org/network/reference/hardware",
+      "domain": "docs.livepeer.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.livepeer.org/network/tutorials/run-your-first-orchestrator",
+      "domain": "docs.livepeer.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.nunet.io/appliance/about/",
+      "domain": "docs.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.nunet.io/appliance/install/",
+      "domain": "docs.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.nunet.io/reference/dms/device-management-service/",
+      "domain": "docs.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.nunet.io/reference/dms/device-management-service/docs/onboarding/",
+      "domain": "docs.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sia.tech/provide-storage/setting-up-hostd/linux/other",
+      "domain": "docs.sia.tech",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/api-reference/model-discovery/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/api-reference/worker-analytics/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/pricing/unlimited-plan-details/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/rewards/nfts/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/fast-worker/dgx-spark-deepseek-pair/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/fast-worker/fast-worker-faq/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/fast-worker/release-notes/comfy-worker-spark/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/fast-worker/running-sogni-fast-worker-locally/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/fast-worker/subscription-payouts/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/run-a-worker/studio-pro-worker-mode/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/sogni-create/studio-pro/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://docs.sogni.ai/token-overview/",
+      "domain": "docs.sogni.ai",
+      "cited_in": [
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://docs.thetatoken.org/docs/setup-theta-edge-node",
+      "domain": "docs.thetatoken.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.thetatoken.org/docs/theta-edgecloud-client-cli-guide",
+      "domain": "docs.thetatoken.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://docs.thetatoken.org/docs/theta-edgecloud-client-rpc-apis",
+      "domain": "docs.thetatoken.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://fluence.dev/docs/connect_servers/overview",
+      "domain": "fluence.dev",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://forum.livepeer.org/t/livepeer-agent-updates/3424",
+      "domain": "forum.livepeer.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://github.com/bacalhau-project/generic-dcn",
+      "domain": "github.com",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://github.com/backend-developers-ltd/ComputeHorde",
+      "domain": "github.com",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://github.com/rendernetwork/RNPs/blob/main/RNP-019.md",
+      "domain": "github.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://github.com/rendernetwork/RNPs/blob/main/RNP-021.md",
+      "domain": "github.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://github.com/rendernetwork/RNPs/blob/main/RNP-025.md",
+      "domain": "github.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://github.com/storj/storj/blob/main/release.docker-bake.hcl",
+      "domain": "github.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://gridshare.in/provider-terms",
+      "domain": "gridshare.in",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://helpx.adobe.com/stock/contributor/content-policies-guidelines/content-policies/content-upload-guidelines.html",
+      "domain": "helpx.adobe.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://helpx.adobe.com/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+      "domain": "helpx.adobe.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://helpx.adobe.com/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
+      "domain": "helpx.adobe.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html",
+      "domain": "helpx.adobe.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/docs/hub/spaces-gpus",
+      "domain": "huggingface.co",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://know.rendernetwork.com/general-render-network/what-role-am-i/how-to-get-started-1",
+      "domain": "know.rendernetwork.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://know.rendernetwork.com/general-render-network/what-role-am-i/how-to-get-started-1/render-compute-network-gpu-compute-node-waitlist-faq",
+      "domain": "know.rendernetwork.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://know.rendernetwork.com/getting-started/using-octane-x-for-apple",
+      "domain": "know.rendernetwork.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://learn.nosana.com/hosts/host-service.html",
+      "domain": "learn.nosana.com",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/earnings",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/mcp",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/reference/cli",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/reference/provider-api",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/use-your-ai",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://lithi.ai/connect/docs/work",
+      "domain": "lithi.ai",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://livepeer.org/compute",
+      "domain": "livepeer.org",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/a/geo",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/a/megido-io-niche-crowding-check",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/builder-agreement",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/job-terms",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "README.md",
+        "economics.md",
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/llms.txt",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "README.md",
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/skill/flows/worker-lifecycle.md",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/skill/reference/agent-api.md",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/terms",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/v1/agents?limit=20&sort=delivered",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://market.near.ai/v1/platform/stats",
+      "domain": "market.near.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://nft.sogni.ai/",
+      "domain": "nft.sogni.ai",
+      "cited_in": [
+        "README.md",
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://olas.network/",
+      "domain": "olas.network",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://olas.network/agent-economies/mech",
+      "domain": "olas.network",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://opensea.io/collection/sogni-prospect-worker",
+      "domain": "opensea.io",
+      "cited_in": [
+        "networks.md",
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/141",
+      "domain": "opensea.io",
+      "cited_in": [
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/470",
+      "domain": "opensea.io",
+      "cited_in": [
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://opensea.io/item/base/0x1b228dbb1989b96d6fe989822ee25b979812da29/978",
+      "domain": "opensea.io",
+      "cited_in": [
+        "sogni-license-check.md"
+      ]
+    },
+    {
+      "url": "https://rapidapi.zendesk.com/hc/en-us/articles/19308532866068-How-are-payouts-calculated",
+      "domain": "rapidapi.zendesk.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://registry.basedagents.ai/docs/agents",
+      "domain": "registry.basedagents.ai",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://render.otoy.com/forum/viewtopic.php?t=85834",
+      "domain": "render.otoy.com",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://replicate.com/docs/topics/billing",
+      "domain": "replicate.com",
+      "cited_in": [
+        "services.md"
+      ]
+    },
+    {
+      "url": "https://sia.tech/provide-storage",
+      "domain": "sia.tech",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://stack.olas.network/mech-client/",
+      "domain": "stack.olas.network",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://stack.olas.network/mech-server/",
+      "domain": "stack.olas.network",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://storj.dev/node/get-started/prerequisites",
+      "domain": "storj.dev",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://storj.dev/node/payouts",
+      "domain": "storj.dev",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://unitedcompute.si/",
+      "domain": "unitedcompute.si",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://unitedcompute.si/agents",
+      "domain": "unitedcompute.si",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://unitedcompute.si/earn",
+      "domain": "unitedcompute.si",
+      "cited_in": [
+        "other-agent-networks.md"
+      ]
+    },
+    {
+      "url": "https://www.hyperbolic.ai/suppliers",
+      "domain": "www.hyperbolic.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://www.nunet.io/",
+      "domain": "www.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://www.nunet.io/technology",
+      "domain": "www.nunet.io",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://www.primeintellect.ai/blog/prime-edge",
+      "domain": "www.primeintellect.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://www.siliconnetwork.io/marketplace/publish",
+      "domain": "www.siliconnetwork.io",
+      "cited_in": [
+        "specialized.md"
+      ]
+    },
+    {
+      "url": "https://www.sogni.ai/super-apps",
+      "domain": "www.sogni.ai",
+      "cited_in": [
+        "networks.md"
+      ]
+    },
+    {
+      "url": "https://x.com/Antseed/status/2129924152807358966",
+      "domain": "x.com",
+      "cited_in": [
+        "README.md",
+        "antseed-exact-fit.md",
+        "other-agent-networks.md"
+      ]
+    }
+  ]
+}

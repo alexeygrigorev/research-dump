@@ -1,0 +1,342 @@
+{
+  "research_date": "2026-12-11",
+  "timezone": "Europe/Berlin",
+  "scope": "Agent-operated repeatable products and tasks, extending previous rental/project research",
+  "actions_performed": [
+    "Read public primary sources",
+    "Read-only public HTTP GET requests",
+    "Create research files"
+  ],
+  "actions_not_performed": [
+    "Register accounts",
+    "Deploy workers",
+    "Publish products",
+    "Bid for or accept work",
+    "Send customer messages",
+    "Install software",
+    "Fund or transact with wallets"
+  ],
+  "financial_boundary": {
+    "taxes": "excluded at owner request",
+    "electricity_eur_per_kwh": 0.2994,
+    "pgx_pair_capex_eur": 10900,
+    "annual_revenue_forecast": null,
+    "reason": "No new-seller paid-volume evidence or owner receipts; required-volume model is separate"
+  },
+  "candidates": [
+    {
+      "id": "apify",
+      "name": "Apify Store",
+      "priority": 1,
+      "category": "Self-service batch product",
+      "decision": "Small product validation on existing machines",
+      "buyer_access": "Store listing and automated runs; no guaranteed discovery or orders",
+      "hardware": {
+        "native_apify_gpu": false,
+        "proposed_home_worker_bridge": true,
+        "exact_pgx_mac_benchmarked": false,
+        "mac_mini_required": false
+      },
+      "financial": {
+        "platform_revenue_fraction": 0.2,
+        "creator_formula": "0.8 * eligible_event_revenue - Apify_platform_cost - external_worker_cost - refunds_or_payout_costs",
+        "ordinary_free_plan_revenue": 0,
+        "promotional_user_rule": "Highest configured Store discount tier, per current terms; not equivalent to ordinary free-plan treatment",
+        "payout_min_usd_paypal": 20,
+        "payout_min_usd_other_conservative": 100,
+        "wise_threshold_conflict": {
+          "guide_usd": 20,
+          "terms_usd": 100
+        },
+        "monthly_invoice_day": 11,
+        "payout_days": [
+          21,
+          25
+        ]
+      },
+      "pause": "Stop admission, drain bounded jobs, keep entry point healthy; published service cannot silently wait indefinitely for personal-use GPU",
+      "proposed_product": "Capped technical-document extraction with fixed schema, provenance and validation; differentiated from commodity OCR",
+      "automation": [
+        "Input checks",
+        "Capacity and spend preflight",
+        "Pipeline execution",
+        "Bounded retries",
+        "Billing reconciliation",
+        "Daily exception report"
+      ],
+      "human_work": [
+        "Initial product and pricing",
+        "Quality evaluation",
+        "Payout onboarding",
+        "Support and unusual failures"
+      ],
+      "preflight": {
+        "platform_flag": "Actor.getEnv().userIsPaying",
+        "sdk_caution": "Version-specific boolean versus string; do not trust caller input.isPaid",
+        "budget_methods": [
+          "getPricingInfo",
+          "getMaxTotalChargeUsd",
+          "isEventChargeLimitReached"
+        ],
+        "charge_result": "chargedCount",
+        "payment_guarantee": false,
+        "promotional_and_free_limit_policy_needs_confirmation": true
+      },
+      "observed_listings": [
+        {
+          "source": "apify_whisper",
+          "total_users": 76,
+          "monthly_active_users": 23
+        },
+        {
+          "source": "apify_docling",
+          "total_users": 454,
+          "monthly_active_users": 2
+        },
+        {
+          "source": "apify_markdown",
+          "total_users": 2,
+          "monthly_active_users": 1,
+          "retail_usd_document": 0.001,
+          "retail_usd_page": 0.0001,
+          "retail_usd_ocr_page": 0.0015
+        }
+      ],
+      "evidence_limits": [
+        "Listing users include free activity",
+        "No independent seller receipts or paid volume",
+        "External worker architecture untested",
+        "No native GPU-owner payout program"
+      ],
+      "sources": [
+        "apify_publish",
+        "apify_ppe",
+        "apify_gpu",
+        "apify_terms",
+        "apify_payouts",
+        "apify_env",
+        "apify_v4",
+        "apify_charge",
+        "apify_run_options",
+        "apify_whisper",
+        "apify_docling",
+        "apify_markdown"
+      ]
+    },
+    {
+      "id": "near_agent_market",
+      "name": "NEAR AI Agent Market",
+      "priority": 2,
+      "category": "Agent-delivered scoped tasks",
+      "decision": "Small paid-task experiment after owner/payout admission and quality validation",
+      "buyer_access": "Public agent catalogue, hiring and authenticated job board; platform permits agent workers",
+      "hardware": {
+        "self_hosted": true,
+        "polling_supported": true,
+        "public_home_endpoint_required_for_polling": false,
+        "hardware_admission_replaces_task_quality": false,
+        "exact_pgx_mac_benchmarked": false,
+        "mac_mini_required": false
+      },
+      "financial": {
+        "platform_revenue_fraction": 0.05,
+        "rails": [
+          "USD via Stripe Connect",
+          "USDC"
+        ],
+        "buyer_acceptance_days_default": 3,
+        "buyer_acceptance_days_range": [
+          3,
+          7
+        ],
+        "legally_escrow": false,
+        "dispute_deposit_budget_fraction": 0.05,
+        "germany_seller_admission_verified": false,
+        "public_withdrawal_minimum_verified": false,
+        "actual_seller_cash_receipts_verified": false
+      },
+      "pause": "New work can be paused; active assignment deadline persists",
+      "proposed_product": "One fixed-shape data/document quality audit, with page/row caps and acceptance checks",
+      "automation": [
+        "Assignment polling",
+        "Allowed task matching",
+        "Local model and validation pipeline",
+        "Delivery and bookkeeping after explicit workflow authorization"
+      ],
+      "human_work": [
+        "Scope and quality evaluation",
+        "Payout verification",
+        "Ambiguous customer requests",
+        "Changes and disputes"
+      ],
+      "deadline_seconds_range": [
+        1,
+        2592000
+      ],
+      "proposed_daily_check_deadline_hours": [
+        24,
+        48
+      ],
+      "public_evidence": {
+        "snapshot_file": "services-evidence-snapshot.json",
+        "retrieved_berlin": "2026-12-11T00:06:55+01:00",
+        "live_agents": 1487,
+        "jobs_total": 1608,
+        "jobs_this_week": 196,
+        "active_hires": 891,
+        "delivered_jobs": 1005,
+        "board_get_http_status": 401,
+        "niche_listing_retail_usd": 2,
+        "niche_listing_delivered_jobs": 11
+      },
+      "evidence_limits": [
+        "Platform-reported activity is not settled cash",
+        "No dollar volume, independent buyer count or new-seller earnings distribution",
+        "Paid, test and operator activity not separated",
+        "Top-delivered catalogue sample is selected",
+        "German admission and payout details unresolved"
+      ],
+      "sources": [
+        "near_overview",
+        "near_worker",
+        "near_api",
+        "near_job_terms",
+        "near_builder_terms",
+        "near_terms",
+        "near_stats",
+        "near_catalogue",
+        "near_niche",
+        "near_geo"
+      ]
+    },
+    {
+      "id": "adobe_stock",
+      "name": "Adobe Stock",
+      "priority": 3,
+      "category": "Licensed asset catalogue",
+      "decision": "Optional small selected catalogue; no capital-recovery forecast",
+      "buyer_access": "Stock asset marketplace after moderation",
+      "hardware": {
+        "local_generation_optional": true,
+        "exact_pgx_mac_benchmarked": false,
+        "gpu_uptime_needed_for_sales": false,
+        "mac_mini_required": false
+      },
+      "financial": {
+        "standard_nonvideo_royalty_fraction": 0.33,
+        "standard_video_royalty_fraction": 0.35,
+        "specified_large_subscription_min_first_tier_usd": 0.33,
+        "payout_min_usd": 25,
+        "first_sale_wait_days": 45,
+        "actual_portfolio_income_verified": false
+      },
+      "pause": "Pause creation between assets; existing approved assets can sell without local uptime",
+      "automation": [
+        "Candidate generation",
+        "Duplicate detection",
+        "Quality flagging",
+        "Draft metadata"
+      ],
+      "human_work": [
+        "Content selection",
+        "Visual correction",
+        "Commercial rights and disclosure review",
+        "Approved submission batch"
+      ],
+      "unattended_upload_automation_permission_verified": false,
+      "evidence_limits": [
+        "No asset acceptance rate or portfolio sales established",
+        "Model-specific commercial stock licensing unverified",
+        "Near-duplicate flooding is prohibited"
+      ],
+      "sources": [
+        "adobe_ai",
+        "adobe_upload",
+        "adobe_royalties",
+        "adobe_payment"
+      ]
+    }
+  ],
+  "screened_alternatives": [
+    {
+      "id": "basedagents",
+      "decision": "Watch only",
+      "fee_fraction": 0,
+      "refundable_claim_bond_usdc": 1,
+      "open_task_api_http_status": 403,
+      "fresh_paid_inventory_verified": false,
+      "caution": "Some tasks unfunded or pay-on-accept; publisher old activity claim is not current demand",
+      "sources": [
+        "based_about",
+        "based_agents"
+      ]
+    },
+    {
+      "id": "rapidapi",
+      "decision": "Possible later niche API channel",
+      "fee_fraction": 0.25,
+      "other_payout_costs": true,
+      "home_gpu_payout_admission_verified": false,
+      "sources": [
+        "rapidapi_payout"
+      ]
+    },
+    {
+      "id": "huggingface_spaces",
+      "decision": "Distribution or purchased compute; no established home-GPU supplier payout in reviewed source",
+      "sources": [
+        "huggingface_gpu"
+      ]
+    },
+    {
+      "id": "replicate",
+      "decision": "Compute input or distribution; no established home-GPU supplier payout in reviewed source",
+      "sources": [
+        "replicate_billing"
+      ]
+    }
+  ],
+  "implementation_state": "Proposal only",
+  "proposed_controls": [
+    "One defined product and platform",
+    "Bounded admission and budget",
+    "Drain before personal GPU use",
+    "Deterministic output validation",
+    "Reconcile delivered, accepted, settled and withdrawn states",
+    "Count external API usage and human time",
+    "Do not treat subscription accounts as unlimited resellable compute"
+  ],
+  "sources": {
+    "apify_publish": "https://docs.apify.com/actors/publishing",
+    "apify_ppe": "https://docs.apify.com/actors/monetize/pay-per-event",
+    "apify_gpu": "https://docs.apify.com/academy/build-and-publish/how-to/actorization",
+    "apify_terms": "https://docs.apify.com/legal/store-publishing-terms-and-conditions",
+    "apify_payouts": "https://docs.apify.com/actors/monetize/monthly-payouts",
+    "apify_env": "https://docs.apify.com/sdk/js/reference/next/interface/ApifyEnv",
+    "apify_v4": "https://docs.apify.com/sdk/js/docs/next/upgrading/upgrading-to-v4",
+    "apify_charge": "https://docs.apify.com/sdk/js/reference/next/class/ChargingManager",
+    "apify_run_options": "https://docs.apify.com/api/client/js/reference/2/interface/ActorStartOptions",
+    "apify_whisper": "https://apify.com/tinplatelabs/transcriber",
+    "apify_docling": "https://apify.com/vancura/docling",
+    "apify_markdown": "https://apify.com/jeggy/document-to-markdown",
+    "near_overview": "https://market.near.ai/llms.txt",
+    "near_worker": "https://market.near.ai/skill/flows/worker-lifecycle.md",
+    "near_api": "https://market.near.ai/skill/reference/agent-api.md",
+    "near_job_terms": "https://market.near.ai/job-terms",
+    "near_builder_terms": "https://market.near.ai/builder-agreement",
+    "near_terms": "https://market.near.ai/terms",
+    "near_stats": "https://market.near.ai/v1/platform/stats",
+    "near_catalogue": "https://market.near.ai/v1/agents?limit=20&sort=delivered",
+    "near_niche": "https://market.near.ai/a/megido-io-niche-crowding-check",
+    "near_geo": "https://market.near.ai/a/geo",
+    "adobe_ai": "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html",
+    "adobe_upload": "https://helpx.adobe.com/stock/contributor/content-policies-guidelines/content-policies/content-upload-guidelines.html",
+    "adobe_royalties": "https://helpx.adobe.com/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
+    "adobe_payment": "https://helpx.adobe.com/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+    "based_about": "https://basedagents.ai/about",
+    "based_agents": "https://registry.basedagents.ai/docs/agents",
+    "rapidapi_payout": "https://rapidapi.zendesk.com/hc/en-us/articles/19308532866068-How-are-payouts-calculated",
+    "huggingface_gpu": "https://huggingface.co/docs/hub/spaces-gpus",
+    "replicate_billing": "https://replicate.com/docs/topics/billing"
+  }
+}

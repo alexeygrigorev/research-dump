@@ -2,6 +2,8 @@
 
 **Follow-up research: 10 December 2026.** This review changes the ranking in the [original research](../README.md) to match the owner's clarified objective: stop earning, use the machine personally, then resume; avoid running a general public inference business; investigate project work and a one-year recovery target. No device or account was enrolled, no installer run, no stake paid and no provider contacted.
 
+**Further update, 11 December:** the [agent-operated review](../agent-operated/README.md) adds a broader search under the owner's daily-review allowance. It identifies Sogni's GB10 and native Mac routes, verifies license and demand evidence, evaluates NEAR/Apify agent work, and adds owner-time economics and an operating specification. This document remains the source for Mac mini prices, CI scenarios and the earlier interruption checks; the new report supplies the latest overall priority list.
+
 ## Decision
 
 We found better ways to retain control, but **no verified passive offer that both tolerates arbitrary interruptions and repays all three computers within one year**. Documentation of a stop command, supported chip, token reward or hourly tariff establishes only one part of that proposition.

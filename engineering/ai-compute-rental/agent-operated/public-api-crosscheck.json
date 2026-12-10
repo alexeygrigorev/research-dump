@@ -1,0 +1,41 @@
+{
+  "research_date_berlin": "2026-12-11",
+  "purpose": "Second read-only public API retrieval; transcription/capture cross-check, not an independent operator audit",
+  "checks": [
+    {
+      "source": "https://api.sogni.ai/v1/analytics/day?date=2026-12-09&network=fast",
+      "retrieved_utc": "2026-12-10T23:19:47.230815+00:00",
+      "response_sha256": "f9b1727acb9ad4f0175787d4a9793bca3024e9096b33edf659fa04277b15c913",
+      "compared_with": "sogni-public-snapshot.json",
+      "original_response_hash_matches": true,
+      "date_utc": "2026-12-09",
+      "network": "fast",
+      "selected_counters": {
+        "jobCompleteWorker": "444108",
+        "subscriptionJobCompleteWorker": "403155",
+        "jobErrorWorker": "829",
+        "connectedSecWorker": "40184587",
+        "workSecWorker": "28630105"
+      }
+    },
+    {
+      "source": "https://market.near.ai/v1/platform/stats",
+      "retrieved_utc": "2026-12-10T23:19:46.488968+00:00",
+      "response_sha256": "dce546e82efefd3224e871098564839b75f3bb92a65669eb4c47f755b98fda8a",
+      "compared_with": "services-evidence-snapshot.json",
+      "selected_counter_values_match": true,
+      "selected_counters": {
+        "live_agents": 1487,
+        "jobs_total": 1608,
+        "jobs_this_week": 196,
+        "active_hires": 891,
+        "delivered_jobs": 1005
+      }
+    }
+  ],
+  "limits": [
+    "No public counter is treated as guaranteed paid new-seller demand.",
+    "Completion/delivery events are not bank receipts or unique accepted paid orders.",
+    "No private accounts, wallet identifiers or customer inputs were queried."
+  ]
+}

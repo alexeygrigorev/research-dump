@@ -1,0 +1,172 @@
+{
+  "research_date": "2026-12-11",
+  "scope": "Specialized rendering, video, storage and adjacent background-work routes; no enrollment, installs, purchases, contact or payouts performed",
+  "tariff_eur_per_kwh": "0.2994",
+  "usd_per_eur_frozen_from_baseline": "1.0855",
+  "candidates": [
+    {
+      "id": "render_traditional",
+      "name": "Render traditional rendering",
+      "payment": "RENDER operator rewards; no exact-fleet rate or receipt verified",
+      "hardware_fit": {"pgx": "unverified Linux ARM64 worker and admission", "mac": "Apple creator support established; paid Apple worker admission not established"},
+      "automation": "Job assignment and monitoring could be automated after node admission",
+      "pause": "Exact paid-render worker drain and interruption terms not verified",
+      "status": "compatibility inquiry only",
+      "primary_sources": [
+        "https://know.rendernetwork.com/general-render-network/what-role-am-i/how-to-get-started-1",
+        "https://know.rendernetwork.com/getting-started/using-octane-x-for-apple",
+        "https://render.otoy.com/forum/viewtopic.php?t=85834"
+      ],
+      "critical_distinction": "Apple Octane X creator guide and Windows-only RTX Spark renderer binaries do not certify a paid Apple or Linux ARM64 PGX worker"
+    },
+    {
+      "id": "render_dispersed",
+      "name": "Render / Dispersed general compute",
+      "payment": "Cohort-dependent RENDER availability/job rewards; emission examples are not paid hardware forecasts",
+      "hardware_fit": {"pgx": "no GB10 admission established", "mac": "Apple excluded in retrieved implemented RNP-021"},
+      "automation": "Cohort node operation after approval; agent does not remove customer obligations",
+      "pause": "Accepted job must continue until completion or network/customer stop; unfinished operator-abandoned work earns no reward and harms reputation",
+      "status": "low fit for arbitrary personal-use takeover",
+      "primary_sources": [
+        "https://github.com/rendernetwork/RNPs/blob/main/RNP-019.md",
+        "https://github.com/rendernetwork/RNPs/blob/main/RNP-021.md",
+        "https://github.com/rendernetwork/RNPs/blob/main/RNP-025.md",
+        "https://dispersed.com/node-operator-terms-of-service"
+      ],
+      "critical_distinction": "RNP-025 remains Draft; proposed reward increase is not included in economics"
+    },
+    {
+      "id": "livepeer_transcoding",
+      "name": "Livepeer video transcoding",
+      "payment": "Service fees and separate LPT protocol rewards",
+      "hardware_fit": {"pgx": "complete GB10 ARM64 encoder/container path unverified", "mac": "no Apple GPU provider path verified"},
+      "automation": "Reward calls, metrics, price/status and service restarts can be supervised by an authorized agent",
+      "upfront_or_operational_requirements": "Public service reachability; Arbitrum ETH gas; enough self/delegated LPT for current active set",
+      "pause": "Latency-sensitive services and selection/reliability; no arbitrary no-loss pause verified",
+      "status": "operational business, not priority passive pilot",
+      "primary_sources": [
+        "https://livepeer.org/compute",
+        "https://docs.livepeer.org/network/tutorials/run-your-first-orchestrator",
+        "https://docs.livepeer.org/network/reference/hardware"
+      ]
+    },
+    {
+      "id": "livepeer_agent",
+      "name": "Livepeer Agent workloads",
+      "payment": "New program has executed traffic, but no exact-fleet receipt verified",
+      "hardware_fit": {"pgx": "local GPU program path not established", "mac": "not established"},
+      "automation": "Agent-compatible customer tools do not establish paid local-GPU capacity admission",
+      "pause": "Not assessed because new onboarding is paused",
+      "status": "watch; onboarding paused in official 2026-12-08 update",
+      "primary_sources": ["https://forum.livepeer.org/t/livepeer-agent-updates/3424"],
+      "critical_distinction": "Operator supply exceeded early job volume; current API passthrough is not proof of demand for the user's local GPUs"
+    },
+    {
+      "id": "theta_edgecloud",
+      "name": "Theta EdgeCloud GPU client",
+      "payment": "USD-denominated rental/inference rewards, monthly TFUEL conversion; no TFUEL stake required for this client",
+      "hardware_fit": {"pgx": "official Intel/AMD CPU specification does not qualify ARM64 GB10", "mac": "GPU client guide lists Ubuntu/Windows and NVIDIA, not Apple GPU"},
+      "automation": "CLI start/stop/status and local RPC deployments/jobs/rewards enable daily statements",
+      "pause": "Stop command exists; drain, retained earnings and reliability consequences are unverified",
+      "status": "hardware and stopping-contract gate before trial",
+      "primary_sources": [
+        "https://blog.thetatoken.org/how-to-add-your-gpu-to-theta-edgecloud/",
+        "https://docs.thetatoken.org/docs/theta-edgecloud-client-cli-guide",
+        "https://docs.thetatoken.org/docs/theta-edgecloud-client-rpc-apis"
+      ]
+    },
+    {
+      "id": "theta_edge_node",
+      "name": "Theta desktop Edge Node",
+      "payment": "Pending TFUEL rewards and monthly distributions; no exact-fleet cash rate verified",
+      "hardware_fit": {"pgx": "exact Linux ARM64 path not verified", "mac": "macOS application documented, M5 GPU acceleration not established"},
+      "automation": "Background task dispatch; owner must confirm actual rewarded work and receipt",
+      "pause": "Exact interruption consequences not established",
+      "status": "small unpriced experiment only",
+      "primary_sources": ["https://docs.thetatoken.org/docs/setup-theta-edge-node"],
+      "critical_distinction": "Separate from EdgeCloud GPU client and Elite Edge Node staking"
+    },
+    {
+      "id": "storj",
+      "name": "Storj",
+      "payment": "Used storage and bandwidth; USDC Ethereum L1 under current documentation",
+      "hardware_fit": {"pgx": "ARM64 release route exists; GPU unused; user enrollment untested", "mac": "storage route, not a Metal/GPU income source"},
+      "automation": "Node service, disk/traffic/uptime and payment ledger are suitable for daily monitoring",
+      "pause": "Persistent availability required; minimum 99.3% monthly uptime; retain customer data",
+      "status": "minor complement only if disk and uptime already exist",
+      "rates_effective": "2026-09-01",
+      "rates_usd": {"used_tb_month": "1.35", "egress_tb": "1.00", "audit_repair_tb": "1.00"},
+      "primary_sources": [
+        "https://storj.dev/node/payouts",
+        "https://storj.dev/node/get-started/prerequisites",
+        "https://github.com/storj/storj/blob/main/release.docker-bake.hcl"
+      ],
+      "critical_distinction": "Offered capacity is not paid occupancy; token payouts changed to USDC and small L1 payouts can be delayed by fee thresholds"
+    },
+    {
+      "id": "sia",
+      "name": "Sia hostd",
+      "payment": "Siacoin for persistent storage/bandwidth contracts",
+      "hardware_fit": {"pgx": "Linux ARM64 binary route documented; GPU unused", "mac": "hostd platform route exists; not a GPU income source"},
+      "automation": "Service, proof deadlines, drive health and collateral balance monitoring",
+      "pause": "Customer data must remain until contract end; loss or failure to prove data can forfeit collateral",
+      "status": "weak capital recovery and poor fit for disposable disk capacity",
+      "primary_sources": [
+        "https://sia.tech/provide-storage",
+        "https://docs.sia.tech/provide-storage/setting-up-hostd/linux/other"
+      ]
+    },
+    {
+      "id": "sheepit",
+      "name": "SheepIt",
+      "payment": "Non-transferable rendering-priority points, no cash payout route established",
+      "hardware_fit": {"pgx": "not investigated further because no cash route", "mac": "not investigated further because no cash route"},
+      "automation": "Could earn priority for one's own future renders",
+      "pause": "Not a cash recovery decision",
+      "status": "cost avoidance only",
+      "primary_sources": ["https://api.sheepit-renderfarm.com/faq"]
+    },
+    {
+      "id": "silicon_network",
+      "name": "Silicon Network",
+      "payment": "70% advertised operator share, but current published page says payouts are off and earnings pending",
+      "hardware_fit": {"pgx": "exact admission unverified", "mac": "Apple engine participation documented"},
+      "automation": "Potential future background worker; no current cash settlement established",
+      "pause": "Not investigated further while payouts disabled",
+      "status": "watch for payout activation, exclude from current cash budget",
+      "primary_sources": ["https://www.siliconnetwork.io/marketplace/publish"]
+    }
+  ],
+  "dated_network_observations": {
+    "livepeer": {
+      "retrieved_date": "2026-12-11",
+      "source": "https://livepeer.org/compute",
+      "displayed_service_payouts_24h_usd": "732.1",
+      "displayed_protocol_rewards_24h_usd": "22100",
+      "limits": "Displayed network totals, not owner receipt, rate, eligibility or uniform distribution; protocol rewards distinct from service demand"
+    },
+    "sia": {
+      "source_data_date": "2026-12-10",
+      "retrieved_date": "2026-12-11",
+      "source": "https://sia.tech/provide-storage",
+      "median_asking_usd_per_tb_month": "1.00",
+      "active_providers": 526,
+      "capacity_pb_offered": "7.73",
+      "capacity_pb_used": "3.22",
+      "limits": "Asking median and aggregate utilization, not forecast new-host price or fill"
+    }
+  },
+  "conditional_arithmetic": {
+    "storj_two_tb_fully_used_storage_usd_year": "32.40",
+    "storj_two_tb_fully_used_storage_eur_year": "29.84799631506218",
+    "sia_two_tb_fully_used_storage_at_observed_asking_median_usd_year": "24.00",
+    "sia_two_tb_fully_used_storage_at_observed_asking_median_eur_year": "22.10962690004606",
+    "five_watts_continuous_power_eur_year": "13.11372",
+    "forty_watts_continuous_power_eur_year": "104.90976",
+    "formulas": {
+      "storage_eur_year": "used_TB * USD_per_TB_month * 12 / frozen_USD_per_EUR",
+      "power_eur_year": "watts / 1000 * 8760 * tariff_EUR_per_kWh"
+    },
+    "limits": "Assumes full paid occupancy for an entire year; no egress forecast, token appreciation, fees/holdbacks or cash receipts assumed. Power values are illustrative. Charge incremental power if the machine would already be on; do not treat nominal SSD size as entirely available. No one-year repayment established."
+  }
+}
