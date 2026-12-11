@@ -72,23 +72,35 @@ The [runtime specification](runtime.md) lists the proposed package versions, mod
 
 Hi Francesca,
 
-Thanks for V2. I went through it and mostly it works for me. Context engineering and cost/latency as separate courses are good additions, and I like that the handbook project runs through the whole track.
+Thanks for V2, I went through it and mostly it works for me. Context engineering and cost/latency as separate courses are good additions, and I like that the handbook project runs through the whole track.
 
-The main thing I'd change is the order. RAG is course 6 now, and that feels late. Retrieval is what most people build first in production, which is why I had it second. In V2 you do agents, tools, MCP and context before you retrieve anything, and the simple pipeline most teams actually run only appears as a comparison inside the agentic RAG course. If RAG stays where it is, I'd at least bring basic retrieval in earlier, maybe as a tool in course 3.
+The main thing I'd change is the order. RAG is course 6 now, and that feels late. Retrieval is what most people build first in production, which is why I had it second.
+
+In V2 you do agents, tools, MCP and context before you retrieve anything. The simple pipeline most teams actually run only appears as a comparison inside the agentic RAG course. If RAG stays where it is, I'd at least bring basic retrieval in earlier, maybe as a tool in course 3.
 
 MCP at 4 also feels early. Context engineering matters more in day-to-day work, so I'd swap them. Or put MCP after RAG and have the server expose search tools, that's a more realistic setup than wrapping the handbook lookup.
 
-One more order thing: multi-agent is course 7, before testing and evaluation. So learners have to justify an architecture before they can measure anything, and the actual comparison only happens in course 10. That justification will be hand-waving. Either some evaluation basics earlier, or course 7 should be honest that measurement comes later.
+Multi-agent is course 7, before testing and evaluation. So learners have to justify an architecture before they can measure anything, and the actual comparison only happens in course 10. That justification won't mean much. Either some evaluation basics earlier, or course 7 should say that measurement comes later.
 
 I'm also not sure where packaging went. From Notebooks to Production is removed, but course 8 assumes the app is already a Python package, and 13 and 14 build on that. If it becomes a project, we still need something small in the track that covers it. Same with the capstone: without it, nobody ships their own thing end to end. If the project version is the finale, fine, but then position it that way.
 
-On the build side, everything is LangChain and LangSmith now. It's consistent, but it teaches one vendor's stack. Course 2 writes the loop by hand first, which I like, and I'd do more of that: build keyword and vector search manually once before EnsembleRetriever, compute recall by hand before LangSmith. The OpenTelemetry export in course 9 helps, keep it visible.
+On the build side, everything is LangChain and LangSmith now. It's consistent, but it teaches one vendor's stack. Course 2 writes the loop by hand first, which I like. I'd do more of that: build keyword and vector search manually once before EnsembleRetriever, and compute recall by hand before LangSmith. The OpenTelemetry export in course 9 helps, keep it visible.
 
-Small fixes: some cross-references point to the old numbering. Course 13 says tests are course 7, evaluations 9, cost 11. They're 8, 10 and 12 now. Course 6 says retrieval evaluation is in course 9, it's 10. Course 4 summary says tools from course 2, build details say course 3. A few package versions are still marked to confirm, and LangChain changes fast, so someone should re-check them when building. Course 6 also pulls in langchain-classic and community, that's a lot of surface area, trim if possible.
+Some cross-references still use the old numbering. Course 13 says tests are course 7, evaluations 9, cost 11. They're 8, 10 and 12 now. Course 6 says retrieval evaluation is in course 9, it's 10. Course 4 summary says tools from course 2, build details say course 3.
 
-What's missing for 2027, from my side. Embeddings are treated as a black box. Nobody learns how they work or how to pick an embedding model, and retrieval quality depends on that choice more than on most other things. Chunking is similar, it's syntax in the exercises but there's no objective about evaluating chunking decisions. Course 10 could cover both. Reasoning models aren't mentioned anywhere, and knowing when extended thinking is worth it, and what effort settings do to cost and latency, is basic model selection now. It fits course 1 or 12. Fine-tuning is just a judgment call in course 12, and open models, self-hosting and multimodal aren't there at all. That might be the right scope for your audience, but I'd say so in the track description. And data pipelines are thin: keeping an index fresh and handling deletions is half the production work, course 6 only updates the index when a section changes.
+A few package versions are still marked to confirm, and LangChain changes fast, so someone should re-check them when building. Course 6 also pulls in langchain-classic and community, that's a lot of surface area, trim if possible.
 
-Things I wouldn't touch: guardrails, especially per-user document permissions, that's exactly what enterprise RAG needs. Evaluation with human labels and checking the judge. Deployment focused on what's actually different about agents, streaming and interrupted runs and gradual rollout.
+What's missing for 2027, from my side. Embeddings are treated as a black box. Nobody learns how they work or how to pick an embedding model. Retrieval quality depends on that choice more than on most other things.
+
+It's similar with chunking: it's syntax in the exercises, but there's no objective about evaluating chunking decisions. Course 10 could cover both.
+
+Reasoning models aren't mentioned anywhere. Knowing when extended thinking pays off is basic model selection now. Same for what effort settings do to cost and latency. It fits course 1 or 12.
+
+Fine-tuning is just a judgment call in course 12. Open models, self-hosting and multimodal aren't there at all. That might be the right scope for your audience, but I'd say so in the track description.
+
+Data pipelines are thin too. Keeping an index fresh and handling deletions is half the production work. Course 6 only updates the index when a section changes.
+
+Things I wouldn't touch: guardrails, especially per-user document permissions, that's exactly what enterprise RAG needs. Evaluation with human labels and checking the judge. Deployment focused on what's actually different about agents: streaming, interrupted runs and gradual rollout.
 
 Happy to go through it on a call if that's easier.
 
