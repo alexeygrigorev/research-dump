@@ -15,7 +15,7 @@ Learners move from asking an LLM questions to calling it from Python. They contr
 
 ## Why here
 
-Introduces the request and response mechanics used by retrieval, tool calling, and model-based evaluation.
+Learners need to know how to send a request and check the response before they can add retrieval or let the model call tools.
 
 ## Transformation
 

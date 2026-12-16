@@ -15,7 +15,7 @@ Learners add tracing to an AI application and inspect what happened inside a run
 
 ## Why here
 
-Tests cover known failures; monitoring supplies evidence about individual application runs and new problems.
+The tests cover cases learners can reproduce. They now need to inspect actual runs to find unexpected tool calls, slow steps, and rising costs.
 
 ## Transformation
 

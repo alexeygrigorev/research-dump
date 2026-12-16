@@ -15,7 +15,7 @@ Learners deploy a tested AI service to a local Kubernetes cluster. They define w
 
 ## Why here
 
-Uses the versioned image from CI/CD and introduces the operating tasks needed after a release.
+Learners have an image tied to a revision that passed the release checks. They can now deploy that image and practice verifying and rolling back changes in a running service.
 
 ## Transformation
 

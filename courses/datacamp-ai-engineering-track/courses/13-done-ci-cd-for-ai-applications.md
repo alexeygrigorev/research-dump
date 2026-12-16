@@ -15,7 +15,7 @@ Learners automate the checks needed to release an AI application. They run a loc
 
 ## Why here
 
-Combines the application, regression suite, and evaluation report into a repeatable release process.
+Learners have tests, an evaluation benchmark, and runtime safeguards. Before deploying, they automate the checks that decide whether a change is ready to release.
 
 ## Transformation
 

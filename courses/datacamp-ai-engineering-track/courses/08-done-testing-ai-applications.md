@@ -15,7 +15,7 @@ Learners write tests for the behavior of an AI application. They check tool call
 
 ## Why here
 
-Starts from importable application code so failures can be reproduced and caught on subsequent changes.
+Learners have a working assistant with tools and multiple execution paths. They can now turn expected answers and tool calls into tests that catch regressions when the code changes.
 
 ## Transformation
 

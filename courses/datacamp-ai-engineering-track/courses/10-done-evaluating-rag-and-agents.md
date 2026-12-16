@@ -16,7 +16,7 @@ Learners use monitoring data to measure whether a change improves an agent. They
 
 ## Why here
 
-Uses the traces and reviewed dataset from monitoring to build a repeatable improvement loop.
+Learners have inspected real runs and reviewed examples. They now turn those examples into a benchmark and establish a quality baseline before tuning the assistant.
 
 ## Transformation
 

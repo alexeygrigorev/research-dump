@@ -15,7 +15,7 @@ Learners give an LLM tools and build the loop that executes its choices. They co
 
 ## Why here
 
-Moves from a fixed retrieval pipeline to model-selected actions before introducing framework abstractions.
+Learners already know how to retrieve handbook text. They now let the model decide when to call a tool and write the loop themselves before using a framework.
 
 ## Transformation
 

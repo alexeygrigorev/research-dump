@@ -15,7 +15,7 @@ Learners build a retrieval-augmented generation pipeline over a collection of do
 
 ## Why here
 
-Builds on API calls by adding document retrieval, creating a baseline for the tool-using agent.
+Once learners can call a model, they build a fixed retrieval pipeline. They can then compare that pipeline with an agent that decides when to search.
 
 ## Transformation
 

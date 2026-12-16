@@ -15,7 +15,7 @@ Learners decide when a fixed workflow, one agent, or specialist agents are appro
 
 ## Why here
 
-Requires working tools and agents so architectural choices can be assessed on observed behavior.
+Learners have a working single-agent assistant. They can now test whether splitting a request between specialist agents helps enough to justify the extra calls and coordination.
 
 ## Transformation
 

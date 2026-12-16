@@ -16,7 +16,7 @@ Learners expose Python tools through the Model Context Protocol and call them fr
 
 ## Why here
 
-Requires working tools and an agent from course 4. Introduces reusable tool interfaces before the multi-agent workflow course.
+Learners already have tools that work inside one agent. They now need a way to make those same tools available to a script and an agent without writing a separate integration for each.
 
 ## Transformation
 

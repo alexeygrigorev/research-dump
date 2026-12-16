@@ -19,7 +19,7 @@ Learners set a token budget, choose handbook excerpts that answer the question, 
 
 ## Why here
 
-[Working with LLM APIs](01-done-working-with-llm-apis.md) supplies token counts and structured outputs. [RAG](02-done-build-a-rag-assistant-from-documents.md) supplies the indexed handbook and citations. [Agent Basics](03-done-agent-basics.md) supplies the tool loop, and [Building Agents](04-done-agent-frameworks-and-tools.md) supplies the booking tool. Learners can now decide what to include when those tools return more material than the request can hold.
+The assistant can now look up handbook rules and booking records. When those lookups return more text than the model can use, learners need to decide what to send before they build workflows that combine several agents' results.
 
 ## Transformation
 

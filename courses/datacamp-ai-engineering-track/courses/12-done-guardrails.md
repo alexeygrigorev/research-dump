@@ -16,7 +16,7 @@ Learners add runtime controls to an agent whose quality they can already measure
 
 ## Why here
 
-Builds on the evaluation baseline so safeguards can be assessed for both protection and usability.
+Learners can already measure how well the assistant handles valid requests. They can now add safeguards and check both which unsafe actions they block and which valid requests they block by mistake.
 
 ## Transformation
 

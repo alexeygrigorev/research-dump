@@ -15,7 +15,7 @@ Learners build an agent using typed Python tools and an agent framework. They ad
 
 ## Why here
 
-Builds on the manual loop so learners can recognize what a framework manages. Supplies the agent and tool functions used by the MCP and workflow courses.
+After writing the tool loop by hand, learners can see which steps a framework handles and where they still need to define tools and validate the model's output.
 
 ## Transformation
 

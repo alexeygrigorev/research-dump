@@ -18,7 +18,7 @@ Learners reduce the API cost of running the speaker assistant while keeping answ
 
 ## Why here
 
-[Monitoring](09-done-monitoring-and-observability-for-llm-applications.md) supplies the traces and token counts. [Evaluation](10-done-evaluating-rag-and-agents.md) supplies the cases and scoring rules. Learners now change the application and compare what each change does to cost, response time, and answer quality.
+Learners can already measure token use and latency and check answer quality. They can now change how they call hosted models and see whether the savings meet the same quality and response-time targets.
 
 ## Transformation
 
