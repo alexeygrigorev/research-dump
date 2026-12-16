@@ -1,4 +1,4 @@
-# 5. Model Context Protocol (MCP)
+# 5. Model Context Protocol (MCP) - DONE
 
 Part of the [DRAFT DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents. 6 lessons, 2–3 hours.
 
