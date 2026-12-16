@@ -4,26 +4,26 @@ Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents
 
 ## Summary
 
-Learners decide what information a speaker assistant needs for the current turn as its conversation grows. They diagnose missing handbook evidence and lost corrections, then compare full history, a recent-message window, and a window with a structured summary.
+A speaker corrects which rehearsal they mean from Thursday to Friday. Several turns later they ask, “Can I move it?” If the assistant loses the correction, it may look up Thursday. Even when it identifies Friday, it can still give the wrong time by reusing an old booking result.
 
-A speaker says, “I meant the Friday rehearsal,” then ten turns later asks, “Can I move it?” Full history carries the correction along with superseded details and uses more tokens. A short window can drop the correction altogether. The assistant needs the intended session to look up the current booking and find the policy in the course 2 handbook index. It can then answer with the relevant section ID and leave the requested change open until it is confirmed.
+Learners start with the speaker assistant from the agent courses. They shorten bulky tool results, summarize the details of a long rescheduling request, save the selected rehearsal ID, and refresh booking and policy facts when answering a follow-up. They test their changes on the same conversations and measure whether answers improve within a token limit.
 
 ## Learning objectives
 
-- Open a saved model request and find the instructions, earlier messages, and tool results it received
-- Find whether a wrong answer started with the wrong handbook section or a missing chat message
-- Write instructions that tell the assistant to use the latest correction for the rehearsal day, the booking tool for its status, and the handbook for policy
-- Write code that keeps recent messages within a token limit and keeps each tool call together with its result
-- Save older corrections and open requests in a summary the assistant can use on the next turn
-- Test full chat history, recent messages alone, and recent messages with a summary. Compare correct answers, correct citations, and input tokens
+- Read a saved model request and find why the assistant looked up the wrong rehearsal
+- Shorten booking and handbook tool results to fit a token limit while keeping the facts and citation IDs the answer needs
+- Summarize an earlier rescheduling discussion so the assistant keeps the speaker's reason and open request
+- Save the selected rehearsal ID for the current conversation and update it when the speaker makes a correction
+- Fetch the current booking and handbook policy when earlier tool results may be stale
+- Replay the same cases and check the booking lookup, answer, citation, and total input tokens
 
 ## Why here
 
-Learners have a working retrieval baseline and an agent with connected tools. They can now diagnose what reached the model before comparing multiple agents.
+Courses 1–4 supply the chat history, handbook index, and tool calls. Learners can now change which details reach the model and see the effect on a working assistant before adding multiple agents.
 
 ## Transformation
 
-From "I rewrite the prompt when an answer goes wrong" to "I can locate the missing or stale context and measure whether the fix works."
+From “I can answer a question about a rehearsal” to “I can keep the assistant accurate across a long conversation and check what each change costs in input tokens.”
 
 ## Theory or application
 
@@ -33,66 +33,69 @@ Theory and application
 
 ### Syntax / functionality involved
 
-System messages, request and tool-event inspection, input token counts, message trimming, structured conversation summaries, stable citation IDs, and retrieval with the index from course 2.
+Recorded model requests and tool calls, token counting, field selection, passage selection with citation IDs, structured summaries, Pydantic session records, and fresh tool lookups.
 
 ### How it's used in the exercises
 
-Use the Friday rehearsal conversation throughout the course. Supply the speaker assistant, a booking fixture, the course 2 handbook index, and recorded requests. Include a second case where a final-slides question retrieves the draft-slides section, so learners can diagnose a retrieval error alongside a lost correction. Learners build the context for each turn and compare full history, a bounded window, and a window with a structured summary on the same cases.
+Supply the working assistant, a booking fixture with Thursday and Friday rehearsals, the course 2 handbook index with stable section IDs, and a long conversation in which the speaker corrects the day. Include a large booking response, a long handbook section with a relevant exception, and a case where Friday's booking changes between turns. Supply the existing chat history and tool loop. Learners inspect a failure, change what the assistant sends to the model, and compare the starter and revised assistants on the same cases.
 
 ### Model / release
 
-Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent courses. Supply recorded model responses and token counts for grading. Use one available model for the live comparison.
+Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent courses. Use the same model for all live runs. Provide a token counter and recorded tool calls, responses, and token counts for grading. Session state uses an in-memory store supplied with the exercise.
 
 ### Source material
 
-- DataCamp's V2 outline proposes context diagnosis, trimming, and summaries.
-- [Course 2](02-done-build-a-rag-assistant-from-documents.md) supplies the indexed handbook, queries, and stable source IDs.
+- [RAG](02-done-build-a-rag-assistant-from-documents.md) supplies the indexed handbook and citation IDs. [Agent Basics](03-done-agent-basics.md) and [Building Agents](04-done-agent-frameworks-and-tools.md) supply the tool loop, booking lookup, and speaker assistant.
+- [DeepLearning.AI and Chroma’s Context Engineering overview](https://www.youtube.com/watch?v=CUjHZlvQufk) motivates diagnosing failures from traces and pruning bulky inputs.
+- [LangChain Academy’s summarization notebook](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/chatbot-summarization.ipynb) demonstrates summarizing older messages while keeping a running summary.
+- [Google’s long-running agents lab](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#3) shows how a ticket agent keeps exact facts in session state while summarizing turns. The [stale-data exercise](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#5) informs the booking refresh.
+- Edureka’s [Memory Systems and Knowledge Essentials module](https://www.coursera.org/learn/develop-intelligent-ai-agents-openai#modules) lists a comparison of raw and summarized memory. The final exercise adapts that comparison to booking and citation checks.
 
 ## Lesson outline and source map
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 6.1 | What the Model Receives | Course 3 tool loop and recorded requests |
-| 6.2 | Wrong Search Results and Missing Messages | Course 2 handbook and citation checks |
-| 6.3 | Instructions for Using Chat, Bookings, and Policy | DataCamp V2 context exercise |
-| 6.4 | Keeping Recent Chat Messages | DataCamp V2 context exercise |
-| 6.5 | Keeping Corrections in a Chat Summary | DataCamp V2 context exercise |
-| 6.6 | Testing Three Ways to Send Chat History | Course 2 retrieval baseline and recorded conversations |
+| 6.1 | Tracing a Wrong Booking Lookup | Course 3 tool loop and recorded requests |
+| 6.2 | Trimming Tool Results | DeepLearning.AI and Chroma pruning approach, adapted to course 2 handbook citations |
+| 6.3 | Summarizing a Long Rescheduling Request | LangChain Academy running-summary notebook |
+| 6.4 | Saving the Rehearsal ID | Google session state lab, adapted to course 4 bookings |
+| 6.5 | Refreshing Booking and Policy Results | Google stale-data exercise and course 2 handbook search |
+| 6.6 | Testing Answers and Token Use | Edureka’s memory comparison and the speaker assistant cases |
 
 ## Detailed lesson outline
 
-### 6.1 What the Model Receives
+### 6.1 Tracing a Wrong Booking Lookup
 
-Open the saved data sent to the model when the speaker asks, “Can I move it?” Find the Friday correction in the chat messages and the booking and policy in the tool results. Find the instructions in the same request and record how many input tokens it used.
+Run the starter assistant on “Can I move it?” after a long rehearsal conversation. Open the saved model request immediately before the booking lookup. Compare it with the original conversation and inspect the rehearsal ID passed to the booking tool. Trace a second run where the lookup targets Friday but the answer quotes an older booking time.
 
-**Check.** Locate the earlier turn that identifies Friday, the tool result for the current booking, and the handbook section that supports the rescheduling answer.
+**Check.** Point to the missing Friday correction in the first run and the stale tool result in the second. Identify the first step where each run goes wrong.
 
-### 6.2 Wrong Search Results and Missing Messages
+### 6.2 Trimming Tool Results
 
-Find the cause of two wrong answers. Rerun a handbook search to see why a question about final slides got the draft-slides section. Then open the data sent to the model before a booking lookup to see why it chose the wrong rehearsal after the Friday correction was left out.
+Given the booking result and the handbook section returned for “how to move a rehearsal booking,” write a function that sends a smaller version to the model. Keep the booking ID and time. Use the supplied paragraph scorer to pick the most relevant passages within the retrieved section. Keep conditions and exceptions with the rule they apply to, and carry the original section ID. Use the supplied token counter to fit the result within the limit.
 
-**Check.** Identify where each run first goes wrong. Show the retrieved section ID in the first case and the missing correction and resulting lookup in the second.
+**Check.** Show the input token count before and after trimming. Verify that the assistant can still explain the deadline and exception and cite the correct section.
 
-### 6.3 Instructions for Using Chat, Bookings, and Policy
+### 6.3 Summarizing a Long Rescheduling Request
 
-Write instructions that tell the assistant where to get each fact. Use the speaker's latest correction for which rehearsal they mean, the booking tool for what is currently booked, and the handbook for how to reschedule. Run the same question with the Friday correction present and then with the rehearsal day unclear.
+Use a supplied response schema to summarize the first excerpt from the rescheduling discussion. Capture the speaker’s reason, their preferred time, the Friday correction, and whether the change is still pending. Update the summary using a second excerpt and pass it to the assistant for the follow-up.
 
-**Check.** Verify that the grounded answer addresses Friday and cites the rescheduling section. When the session is unclear, check that the assistant asks which rehearsal the speaker means.
+**Check.** Replay a follow-up whose answer depends on the earlier reason or preferred time. Verify that the summary carries those details and represents the change as pending.
 
-### 6.4 Keeping Recent Chat Messages
+### 6.4 Saving the Rehearsal ID
 
-Write Python code that keeps as many of the newest chat messages as the token limit allows. Always keep the system instructions and the latest request. Keep each tool call together with its result. Run the code on the rehearsal chat and see which older messages it leaves out.
+Add a small in-memory record keyed by conversation ID. When the speaker corrects Thursday to Friday, match Friday to the booking fixture and save its exact rehearsal ID. Update the record when the speaker makes another clear correction. Use the saved ID to look up the rehearsal when the speaker later says “it.”
 
-**Check.** Fit the request within budget, verify that retained tool calls still have their results, and show whether the Friday correction survived.
+**Check.** Confirm that the lookup uses Friday’s ID after the correction falls outside the recent messages. Start a new conversation and check that an unclear reference leads to a clarifying question.
 
-### 6.5 Keeping Corrections in a Chat Summary
+### 6.5 Refreshing Booking and Policy Results
 
-Make a summary of the older messages with fields for the rehearsal the speaker means, the change they want, and any source IDs still needed. Send the summary with the recent messages so the assistant can use the earlier Friday correction when it calls the booking and handbook tools.
+Change the Friday booking time in the fixture between two turns. Add a rule that fetches a current booking whenever the speaker asks about moving a rehearsal. Look it up by the saved rehearsal ID. Search the course 2 handbook index for “how to move a rehearsal booking,” then replace the previous booking and policy results in the model’s input with the fresh ones.
 
-**Check.** Verify that the summary preserves Friday as the intended session and the change as unresolved. Confirm that the booking lookup targets Friday and that the answer cites the retrieved policy.
+**Check.** Inspect the tool call and answer. Confirm that the assistant gives the updated time, cites the handbook section returned by the search, and describes the requested move as pending.
 
-### 6.6 Testing Three Ways to Send Chat History
+### 6.6 Testing Answers and Token Use
 
-Run the same conversations three times with the same model, tools, and handbook. Send all chat messages, then only recent messages, then recent messages with a summary of the older ones. Count correct answers, correct citations, and input tokens, including any calls used to build the summary. Check which versions send the booking lookup to the Friday rehearsal.
+Run the starter assistant and the revised assistant on the same cases with the same model and starting fixtures. Include a correction outside the recent messages, a booking that changes between turns, and a request that needs clarification. Rerun one case with a single change disabled to see which technique affected the outcome.
 
-**Check.** Choose a strategy for the supplied budget and explain the choice using one observed quality difference and the measured token counts.
+**Check.** Record the lookup target, whether the answer or clarification was correct, whether the policy citation was supported where applicable, and total input tokens including any calls used to summarize. Choose the changes to keep based on the observed failures and the token limit.
