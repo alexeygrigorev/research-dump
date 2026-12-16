@@ -4,26 +4,26 @@ Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents
 
 ## Summary
 
-A speaker corrects which rehearsal they mean from Thursday to Friday. Several turns later they ask, “Can I move it?” If the assistant loses the correction, it may look up Thursday. Even when it identifies Friday, it can still give the wrong time by reusing an old booking result.
+A speaker asks, “The organizer canceled my rehearsal. Can I reschedule today?” The booking tool and handbook search return 10,000 tokens of material. This request has room for 2,000 tokens of evidence. The assistant needs the cancellation record, the usual deadline, and the handbook exception that allows a same-day request when the organizer cancels.
 
-Learners start with the speaker assistant from the agent courses. They write code to shorten a tool result, summarize an unfinished request, refresh facts that can change, and choose what to include when the combined input is too large. They check whether the resulting request still leads to a correct answer.
+Learners set a token budget, select supporting evidence, trim structured tool results, summarize long results, and store full results outside the model request for on-demand lookup. They finish by answering one rescheduling question within the budget and checking the answer against the handbook.
 
 ## Learning objectives
 
-- Find the first wrong step in a saved exchange by matching the model's input to the rehearsal it looked up
-- Turn a long booking result and handbook passage into a short result that still includes the booking time, policy exception, and citation
-- Turn a long discussion into a summary that preserves the speaker's reason, preferred time, and pending request
-- Carry Friday forward as the selected rehearsal and look up its current time before answering
-- Fit a complete model request into a token budget by dropping optional information and checking that the required facts still fit
-- Compare the original and revised assistants on the same calls and measure correct answers, correct citations, and input tokens
+- Count the tokens in a model request and reserve room for the answer
+- Select handbook excerpts that cover the rule and its exception within a token budget
+- Shorten a booking tool result while retaining the facts the answer needs
+- Summarize policy text while preserving exact deadlines, conditions, and citation IDs
+- Store a large tool result outside the model request and fetch one section when needed
+- Answer a rescheduling question with a request that fits the budget and cite the policy that supports the answer
 
 ## Why here
 
-[RAG](02-done-build-a-rag-assistant-from-documents.md) already teaches finding and citing handbook passages. [Agent Basics](03-done-agent-basics.md) supplies the conversation and tool loops, and [Building Agents](04-done-agent-frameworks-and-tools.md) supplies the booking and draft tools. Learners start with those pieces in place. The new work is shortening bulky tool results, summarizing earlier details of an unfinished request, fetching facts again when they may have changed, and fitting the combined input into a token budget.
+[Working with LLM APIs](01-done-working-with-llm-apis.md) supplies token counts and structured outputs. [RAG](02-done-build-a-rag-assistant-from-documents.md) supplies the indexed handbook and citations. [Agent Basics](03-done-agent-basics.md) supplies the tool loop, and [Building Agents](04-done-agent-frameworks-and-tools.md) supplies the booking tool. Learners can now decide what to include when those tools return more material than the request can hold.
 
 ## Transformation
 
-From “I can answer a question about a rehearsal” to “I can keep the assistant accurate across a long conversation and check what each change costs in input tokens.”
+From “I send the full tool results to the model” to “I can fit the evidence the model needs into a known budget and check that its answer is supported.”
 
 ## Theory or application
 
@@ -33,71 +33,68 @@ Theory and application
 
 ### Syntax / functionality involved
 
-Recorded model requests and tool calls, field and passage selection with citation IDs, structured summaries, Pydantic session records, fresh tool lookups, and prioritizing request sections under a token budget.
+Token counting and output reserves, passage and field selection, structured summaries with source IDs, external result storage, and a typed section lookup tool.
 
 ### How it's used in the exercises
 
-Supply the working assistant, the course 2 handbook index with stable section IDs, and a long conversation in which the speaker corrects the day. Extend the course 4 booking fixture with Thursday and Friday rehearsals and supply a lookup by rehearsal ID. Provide a saved wrong lookup, a long tool response with a short expected result, two excerpts for summarization, a changed booking, and an example where the combined model input exceeds the exercise budget. Learners make and check each change in the supplied assistant, then replay the same cases with the original and revised versions.
+Start with the existing speaker assistant and course 2 handbook index. Supply a fixture with 10,000 tokens of booking and policy results, stable source IDs, and a 2,000-token allowance for evidence. Include duplicate handbook excerpts, a general rescheduling deadline, an organizer-cancellation exception, and a booking result with extra fields. Use a simple local store for full results. In the final exercise, learners assemble the request for one rescheduling question and check its token count, answer, and source.
 
 ### Model / release
 
-Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent courses. Use the same model for all live runs. Provide a token counter and recorded tool calls, responses, and token counts for grading. Session state uses an in-memory store supplied with the exercise.
+Python 3.13. Reuse the model wrapper, course 2 handbook index, and Pydantic dependency from the earlier courses. Supply a token counter and recorded tool and model responses for the exercise checks. Use DataCamp-funded model access for live calls. The offloading exercise uses a local store and the existing Python tool loop.
 
 ### Source material
 
-- [RAG](02-done-build-a-rag-assistant-from-documents.md) supplies the indexed handbook and citation IDs. [Agent Basics](03-done-agent-basics.md) and [Building Agents](04-done-agent-frameworks-and-tools.md) supply the tool loop, booking lookup, and speaker assistant.
-- [DeepLearning.AI and Chroma’s Context Engineering overview](https://www.youtube.com/watch?v=CUjHZlvQufk) motivates diagnosing failures from traces and pruning bulky inputs.
-- [LangChain Academy’s summarization notebook](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/chatbot-summarization.ipynb) demonstrates summarizing older messages while keeping a running summary.
-- [LangChain Academy’s trimming example](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/trim-filter-messages.ipynb) supplies the token-limit pattern. The exercise applies it to the full input, including tool evidence and summaries.
-- [Google’s long-running agents lab](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#3) shows how a ticket agent keeps exact facts in session state while summarizing turns. The [stale-data exercise](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#5) informs the booking refresh.
-- Edureka’s [Memory Systems and Knowledge Essentials module](https://www.coursera.org/learn/develop-intelligent-ai-agents-openai#modules) lists a comparison of raw and summarized memory. The final exercise adapts that comparison to booking and citation checks.
-- [Observability](09-done-monitoring-and-observability-for-llm-applications.md#94-tracking-tokens-and-costs) builds on the per-call measurements by collecting token usage in application traces.
+- [RAG](02-done-build-a-rag-assistant-from-documents.md) supplies the handbook, search results, and citation IDs. [Agent Basics](03-done-agent-basics.md) and [Building Agents](04-done-agent-frameworks-and-tools.md) supply the tool loop and booking tool.
+- [Providia’s context engineering syllabus](https://providia.app/learn/context-engineering) supplies examples of allocating a request budget and deciding what to include.
+- [DeepLearning.AI and Chroma’s Context Engineering overview](https://www.youtube.com/watch?v=CUjHZlvQufk) covers pruning, compression, and keeping large results outside the model input.
+- [Google’s context lifetime and compaction lab](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#3) shows how a ticket agent stores a full seat map separately from the input it sends to the model.
 
 ## Lesson outline and source map
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 6.1 | Diagnosing Wrong Answers in Long Chats | Course 3 tool loop and recorded requests |
-| 6.2 | Keeping the Facts an Answer Needs | DeepLearning.AI and Chroma pruning approach, adapted to course 2 handbook citations |
-| 6.3 | Keeping Track of an Unfinished Request | LangChain Academy running-summary notebook |
-| 6.4 | Answering with Up-to-Date Information | Google session state and stale-data lab, adapted to course 4 bookings and course 2 handbook search |
-| 6.5 | Fitting the Request Into a Token Budget | LangChain Academy token-limit example adapted to the full model request |
-| 6.6 | Checking Context Size and Answer Quality | Course 1 token counts and Edureka’s memory comparison |
+| 6.1 | Context Windows and Token Budgets | Course 1 token counts and Providia context budgeting |
+| 6.2 | Relevant Context Selection Under a Token Budget | Course 2 handbook retrieval and Providia context selection |
+| 6.3 | Trimming Tool Results | Course 4 booking tool and DeepLearning.AI and Chroma pruning approach |
+| 6.4 | Summarizing Long Results | Course 1 structured output and DeepLearning.AI and Chroma compression approach |
+| 6.5 | Context Offloading to External Memory | Course 3 tool call loop and Google context lifetime lab |
+| 6.6 | Answering Under a Token Budget | Course 2 cited answers and the techniques from lessons 6.1–6.5 |
 
 ## Detailed lesson outline
 
-### 6.1 Diagnosing Wrong Answers in Long Chats
+### 6.1 Context Windows and Token Budgets
 
-Compare a long chat with the saved request for “Can I move it?” The chat contains “I meant Friday,” but that message is absent from the model input and the booking call targets Thursday. Open the call record and find the first difference between the chat, the model request, and the lookup. Repeat with a request where the lookup targets Friday but the model receives an earlier booking time.
+Count the instructions, question, tool descriptions, and evidence in a supplied model request. Reserve 500 tokens for the answer and 1,000 for the instructions, question, and tools in a 3,500-token exercise budget. Use the remaining 2,000 tokens for evidence. With the supplied results in their original order, check which complete handbook sections fit.
 
-**Check.** Mark the missing correction in the first run and the outdated time in the second. Show which tool call or input to the model would have to change.
+**Check.** Calculate the 2,000-token evidence allowance. Identify the general deadline in the first results and show that the organizer-cancellation exception falls beyond the cutoff.
 
-### 6.2 Keeping the Facts an Answer Needs
+### 6.2 Relevant Context Selection Under a Token Budget
 
-The booking tool returns Friday’s slot with fields about the venue, calendar, and organizer. The handbook result includes a rescheduling deadline and an exception for travel delays. Write a Python function that returns just the booking ID and time, plus the policy rule, its exception, and the original handbook section ID. Use the supplied paragraph scorer to select the policy text.
+Start with the candidates from the course 2 handbook index for “Can I reschedule today after the organizer canceled my rehearsal?” The results include several copies of the deadline and a separate exception. Use the provided section headings and source IDs to remove duplicates, select the general rule and the related exception as a pair, and keep both source IDs.
 
-**Check.** Print the original and shorter results with their token counts. Ask about rescheduling after a flight delay. The shorter result must still support the correct exception and citation.
+**Check.** Show the excerpts the model will receive and their token count. The selection must fit the evidence allowance and support the answer that the speaker can request a same-day change.
 
-### 6.3 Keeping Track of an Unfinished Request
+### 6.3 Trimming Tool Results
 
-The speaker explains that their flight is delayed and asks about Friday afternoon. Later they say they can only make it after 4 p.m. Use the supplied summary schema to turn the first excerpt into a short record. Update that record with the second excerpt, then give the model the summary and the follow-up “What did I ask for?”
+The booking tool returns a canceled slot with the organizer named as the party that canceled it. It also returns room capacity, venue notes, and calendar metadata. Write a Python function that returns the booking reference, scheduled time, status, and who canceled it.
 
-**Check.** The updated summary says flight delay, Friday after 4 p.m., and change pending. The follow-up answer includes those three facts after the old messages are dropped.
+**Check.** Compare the token counts of the original and shorter results. Verify that the shorter result still shows that the organizer canceled the booking.
 
-### 6.4 Answering with Up-to-Date Information
+### 6.4 Summarizing Long Results
 
-Save Friday as the selected rehearsal when the speaker makes the correction. Change its booked time from 2 p.m. to 4 p.m. in the fixture. Write the follow-up so it uses the saved rehearsal ID to run a fresh booking lookup. Search the course 2 handbook index for “how to move a rehearsal booking” and pass the new booking result and policy passage in place of the earlier ones.
+Use a Pydantic schema to summarize a set of long handbook excerpts into the usual deadline, the organizer-cancellation exception, and where the speaker should send a change request. Keep the original section ID beside each fact.
 
-**Check.** The lookup targets Friday even after the correction falls outside the recent messages. The answer says the booking is currently at 4 p.m., cites the policy, and describes any further move as pending.
+**Check.** Compare the summary with the original excerpts. Confirm that it gives the exact deadline, specifies who must cancel for the exception to apply, and cites the supporting sections.
 
-### 6.5 Fitting the Request Into a Token Budget
+### 6.5 Context Offloading to External Memory
 
-The supplied request has an 800-token budget. Its instructions, new question, current booking, and policy passage take 620 tokens. The short summary takes 120, and optional venue notes take 160. Write a function that adds the required information first, then includes useful optional sections only while they fit. In a second fixture, even the required information is too large. Return a status that the caller can handle before sending the request.
+Store the full booking report in a local dictionary under a report ID. Return the ID and a short list of sections to the model. Add a typed tool to the existing agent loop that reads one named section from a stored report. Ask who canceled the rehearsal so the model requests the cancellation section.
 
-**Check.** The first request comes to 740 tokens after omitting the venue notes. It still includes the policy passage and section ID. The second fixture returns the over-budget status before making a model call.
+**Check.** Inspect the tool call and the next model request. The model receives the cancellation section and its source reference, and the complete report remains in the store.
 
-### 6.6 Checking Context Size and Answer Quality
+### 6.6 Answering Under a Token Budget
 
-Run the original and revised assistants on the supplied Friday follow-ups. For each run, record the rehearsal it looked up, the time it reported, whether its citation supports the answer, and the input tokens it used. Keep the model and starting fixtures fixed. Include a fresh conversation in which “Can I move it?” has no known rehearsal and the expected response is a clarifying question.
+Use the supplied assistant and the earlier lesson functions to answer one case. A speaker asks to reschedule today after the organizer canceled their slot. Start with the oversized booking and handbook results. Choose a compact booking result and the rule and exception from the handbook. Fetch the cancellation entry if the booking result is stored externally. Use the token counter before sending the assembled request.
 
-**Check.** Submit a before-and-after table. Verify that the revised assistant uses the current Friday booking when it has enough information and asks for the rehearsal when it does not. Compare the largest request with the budget and include summarization calls in the total input tokens.
+**Check.** The evidence fits within 2,000 tokens. The answer says the speaker can request a same-day change after the organizer cancels and cites the exception from the handbook.
