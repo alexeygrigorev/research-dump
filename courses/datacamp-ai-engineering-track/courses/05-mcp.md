@@ -1,10 +1,10 @@
 # 5. Model Context Protocol (MCP)
 
-Part of the [DRAFT DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents. 5 lessons, 2–3 hours.
+Part of the [DRAFT DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents. 6 lessons, 2–3 hours.
 
 ## Summary
 
-Learners expose Python tools through the Model Context Protocol and call them from multiple applications. They discover advertised tool schemas, implement a local server, and connect it to the existing agent. They learn to distinguish a tool error from a connection failure.
+Learners expose Python tools through the Model Context Protocol and call them from multiple applications. They discover advertised tool schemas, implement a local server, and connect it to the existing agent. They diagnose failed calls and connect a client to a protected HTTP server.
 
 ## Learning objectives
 
@@ -12,6 +12,7 @@ Learners expose Python tools through the Model Context Protocol and call them fr
 - Discover tool schemas and call tools from a client
 - Expose Python functions through a local MCP server
 - Connect the agent to MCP tools and diagnose failed calls
+- Use a scoped OAuth access token with a protected MCP server over Streamable HTTP
 
 ## Why here
 
@@ -29,21 +30,22 @@ Theory and application
 
 ### Syntax / functionality involved
 
-MCP hosts and clients, local stdio transport, tool descriptions and input schemas, `tools/list`, `tools/call`, tool results, connection errors and a LangChain MCP adapter.
+MCP hosts and clients, local stdio and Streamable HTTP, tool descriptions and input schemas, `tools/list`, `tools/call`, tool results, connection errors, a LangChain MCP adapter, OAuth discovery, bearer tokens, and scopes.
 
 ### How it's used in the exercises
 
-Start with a working handbook server and an organizer's script. After inspecting the exchange, implement the same tool interface over the handbook index from course 2. Give the LangChain assistant the discovered tools and rerun its rehearsal-policy question. Compare the section IDs returned to the script and agent.
+Start with a working handbook server and an organizer's script. After inspecting the exchange, implement the same tool interface over the handbook index from course 2. Give the LangChain assistant the discovered tools and rerun its rehearsal-policy question. Compare the section IDs returned to the script and agent. In the final lesson, connect the script to a supplied protected HTTP version of the same server and fetch a section with a read-scoped token.
 
 ### Model / release
 
-Python 3.13. `mcp==1.30.0`, `langchain==1.5.2`, `langchain-openai==1.8.5`, `langchain-mcp-adapters==0.3.2`. Use DataCamp-funded model API calls; no fixed model release is required. MCP processes run locally over stdio and require no external account.
+Python 3.13. `mcp==1.30.0`, `langchain==1.5.2`, `langchain-openai==1.8.5`, `langchain-mcp-adapters==0.3.2`. Use DataCamp-funded model API calls; no fixed model release is required. The workspace supplies the stdio launcher, a protected Streamable HTTP server, and a preconfigured OAuth issuer with test credentials. Provide redacted HTTP traces for grading. No external account is required.
 
 ### Source material
 
 - **BC** Week 3 MCP introduces the protocol and local stdio transport. Its original worked example shows the connection and server implementation in `old/02-agents/50-mcp.md`.
 - **FG** MCP appears in 15.6% of sampled roles.
 - The MCP documentation illustrates discovery and execution. LangChain documents how to adapt discovered tools for its agents. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [LangChain MCP integration](https://docs.langchain.com/oss/python/langchain/mcp)
+- The [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) covers HTTP discovery, access tokens, and scope errors.
 
 ## Lesson outline and source map
 
@@ -54,6 +56,7 @@ Python 3.13. `mcp==1.30.0`, `langchain==1.5.2`, `langchain-openai==1.8.5`, `lang
 | 5.3 | Building an MCP Server | BC `v2/03-agents/07-mcp/02-stdio-transport.md` and `old/02-agents/50-mcp.md` |
 | 5.4 | MCP Tools in LangChain | LangChain MCP integration, adapted to the course 4 assistant |
 | 5.5 | Debugging MCP Connections | New exercise using the handbook server and client |
+| 5.6 | Authenticating to an MCP Server | MCP authorization specification and the protected handbook server |
 
 ## Detailed lesson outline
 
@@ -86,3 +89,9 @@ Register the discovered handbook tools alongside the assistant's local schedule 
 Compare a call for a missing section with a call made while the server is unavailable. Use the client evidence to identify where each failure occurred and give the speaker an appropriate response.
 
 **Check.** For a missing ID, show the server's completed lookup and its missing-section result. For the unavailable server, identify the transport failure. In both cases verify the assistant reports the missing evidence.
+
+### 5.6 Authenticating to an MCP Server
+
+Connect the organizer's script to the supplied Streamable HTTP handbook server. Inspect the `401` challenge, follow its protected resource metadata to the OAuth issuer, and use the provided client flow to get a token for the handbook service with read access. Retry the fetch with the token in the HTTP authorization header.
+
+**Check.** Use the HTTP trace to distinguish a missing or expired token (`401`), a valid token without read access (`403`), and a successful fetch that returns the original handbook section ID. Confirm the denied requests never run the tool and the logs redact tokens.

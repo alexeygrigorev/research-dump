@@ -34,7 +34,7 @@ Trace spans, token usage and cached-token fields, a supplied price table, elapse
 
 ### How it's used in the exercises
 
-Supply baseline traces, recorded cache hits and misses, and the versioned evaluation set from course 10. Include simple policy lookups, ambiguous requests, and cases where the handbook has insufficient evidence. Use the same search index, response contract, and guardrails for each variant. Tune routing on development cases. Run the baseline, caching variant, and routing variant on reserved cases after fixing the thresholds and router.
+Supply baseline traces, recorded cache hits and misses, and the versioned evaluation set from course 10. Include simple policy lookups, ambiguous requests, cases with insufficient evidence, and requests that exercise the guardrails from course 11. Use development cases to set the cache warm-up procedure, tune routing, and rehearse the comparison. In the final exercise, run the baseline, prompt caching alone, and model routing alone on the same held-out cases. Apply the same quality checks, guardrails, and request order to all three variants.
 
 ### Model / release
 
@@ -44,6 +44,7 @@ Python 3.13. Reuse the model client and trace exports from course 9. Use DataCam
 
 - DataCamp's V2 outline proposes trace analysis, prompt caching, smaller-model routing, and evaluation reruns.
 - [Observability](09-done-monitoring-and-observability-for-llm-applications.md) and [evaluation](10-done-evaluating-rag-and-agents.md) supply the trace spans, scoring rules, and comparison cases.
+- [Guardrails](11-done-guardrails.md) supplies the checks for allowed actions, expected refusals, and supporting citations.
 
 ## Lesson outline and source map
 
@@ -53,8 +54,8 @@ Python 3.13. Reuse the model client and trace exports from course 9. Use DataCam
 | 12.2 | Measuring Cost and Latency per Request | Course 10 version comparisons and recorded traces |
 | 12.3 | Measuring Prompt Caching | DataCamp V2 caching exercise |
 | 12.4 | Routing Requests by Difficulty | DataCamp V2 routing exercise |
-| 12.5 | Comparing Optimizations | Course 10 held-out evaluation |
-| 12.6 | Deciding What to Release | Course 10 release decision and course 13 thresholds |
+| 12.5 | Preparing a Fair Comparison | Course 10 development cases and course 11 guardrails |
+| 12.6 | Comparing Caching and Routing | Course 10 held-out evaluation and course 13 release gates |
 
 ## Detailed lesson outline
 
@@ -66,7 +67,7 @@ Inspect traces for a routine rehearsal lookup and a question that triggers sever
 
 ### 12.2 Measuring Cost and Latency per Request
 
-Group traces by request ID so retries count toward the original request. Compute total cost divided by successful requests and report the number attempted, succeeded, and failed. Report median and 95th-percentile latency for the supplied trace set.
+Group traces by request ID so retries count toward the original request. Count a request as successful when its outcome passes the case rubric, including an expected refusal or clarification. Divide the total spend across all attempts by the number of successful requests. Report the number attempted, succeeded, and failed, plus median and 95th-percentile end-to-end latency over all attempted requests.
 
 **Check.** Include a retried success and a failed request in spending. Use the success count as the denominator and report an undefined cost per success if none succeeded.
 
@@ -82,14 +83,14 @@ Use development cases to define a routing rule. Send straightforward handbook lo
 
 **Check.** Show the route for a straightforward lookup and for a question that combines two handbook policies. Inspect an incorrect route and revise the rule using the development cases.
 
-### 12.5 Comparing Optimizations
+### 12.5 Preparing a Fair Comparison
 
-Freeze the router and decision criteria. Run the baseline, caching variant, and routing variant against the same held-out cases with identical evidence and guardrails. Compare answer and citation quality, completed actions, cost per successful request, and latency.
+Use the development cases to dry-run a paired report. Set the minimum quality and guardrail pass rates and fix the router, request order, and cache warm-up procedure before opening the held-out set. Keep the baseline model for the caching variant and the baseline prompt layout for the routing variant. Warm the shared prefix with development requests and record cached-token counts for every variant.
 
-**Check.** Join results by case ID and identify one regression. Apply the quality floor even when a variant saves money.
+**Check.** Join results by case ID, account for a missing or failed run, and verify that each variant uses the same handbook evidence, response contract, and guardrails.
 
-### 12.6 Deciding What to Release
+### 12.6 Comparing Caching and Routing
 
-Select a candidate using the measured results. Record which variant you would release, which metric improved, and what the CI course should check before shipping a later model or prompt change. If a repeatable error remains, identify what labeled data and evidence would justify a separate fine-tuning experiment.
+Run the baseline, prompt caching alone, and model routing alone on the same held-out cases. Compare answer and citation quality, correct tool outcomes, median and 95th-percentile end-to-end latency, and cost per successful request. Include routing, fallback, retry, and failed-request costs. Report cache hits and misses so readers can see which measurements reflect a warm prefix. Apply the predeclared thresholds and choose which variant to release, including the baseline if it performs best against the criteria.
 
-**Check.** Write a release decision with the measured quality, cost, and latency, the threshold results, and a case that explains the main trade-off.
+**Check.** Submit one paired results table and a release decision that names one held-out case behind the trade-off and a threshold to carry into [CI/CD](13-done-ci-cd-for-ai-applications.md).

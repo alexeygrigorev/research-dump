@@ -35,7 +35,7 @@ Python 3.13. Exact proposed direct pins are listed below and in requirements.in.
 ## Local services and system tools
 
 - The core track builds the handbook keyword index from bundled Markdown. The archived vector search, PDF processing, and capstone outlines use additional dependencies from the original lockfile.
-- Local MCP server processes over stdio.
+- Local MCP server processes over stdio. Lesson 5.6 uses a workspace-provided Streamable HTTP handbook server, a preconfigured OAuth issuer with test credentials, and redacted traces for grading. No external account is required.
 - A preconfigured local Langfuse service and bundled trace exports. No learner registration or external Langfuse subscription is required.
 - Docker, a local workflow runner, kind, and kubectl are provided by the workspace. CI uses local workflow execution, not GitHub-hosted Actions or the GitHub CLI.
 - The Kubernetes environment is local or an isolated cluster provisioned by DataCamp. No cloud account is required.
