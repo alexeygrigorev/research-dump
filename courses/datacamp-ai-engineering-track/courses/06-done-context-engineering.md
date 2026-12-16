@@ -1,4 +1,4 @@
-# 6. Context Engineering for AI Applications
+# 6. Context Engineering for AI Applications - DONE
 
 Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents. 6 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
 
