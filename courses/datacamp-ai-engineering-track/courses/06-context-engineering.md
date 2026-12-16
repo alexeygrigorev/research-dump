@@ -51,46 +51,46 @@ Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent cour
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 6.1 | Reading a Model Request | Course 3 tool loop and recorded requests |
-| 6.2 | Finding the Cause of a Wrong Answer | Course 2 handbook and citation checks |
-| 6.3 | Writing Instructions for the Assistant | DataCamp V2 context exercise |
-| 6.4 | Trimming Conversation History | DataCamp V2 context exercise |
-| 6.5 | Summarizing Earlier Turns | DataCamp V2 context exercise |
-| 6.6 | Comparing Context Strategies | Course 2 retrieval baseline and recorded conversations |
+| 6.1 | Inspecting Model Inputs | Course 3 tool loop and recorded requests |
+| 6.2 | Debugging Retrieval and Chat History | Course 2 handbook and citation checks |
+| 6.3 | Prompting for Grounded Answers | DataCamp V2 context exercise |
+| 6.4 | Token Budgets and History Windows | DataCamp V2 context exercise |
+| 6.5 | Preserving Corrections in Summaries | DataCamp V2 context exercise |
+| 6.6 | Measuring Accuracy and Token Use | Course 2 retrieval baseline and recorded conversations |
 
 ## Detailed lesson outline
 
-### 6.1 Reading a Model Request
+### 6.1 Inspecting Model Inputs
 
 Open the recorded request for “Can I move it?” Identify the instructions, earlier Friday correction, latest user turn, and tool results. Record the input token count for the full-history run.
 
 **Check.** Locate the earlier turn that identifies Friday, the tool result for the current booking, and the handbook section that supports the rescheduling answer.
 
-### 6.2 Finding the Cause of a Wrong Answer
+### 6.2 Debugging Retrieval and Chat History
 
 Compare two failed runs. In the first, the final-slides question sends only the draft-slides section to the model. In the second, the history window drops the Friday correction, so the assistant looks up the wrong rehearsal. Rerun the first handbook query and inspect the second run's retained history and booking tool arguments.
 
 **Check.** Identify where each run first goes wrong. Show the retrieved section ID in the first case and the missing correction and resulting lookup in the second.
 
-### 6.3 Writing Instructions for the Assistant
+### 6.3 Prompting for Grounded Answers
 
 Update the instructions so the assistant uses the speaker's latest correction to identify the session, the current booking result for its status, and the handbook for rescheduling policy. Ask for clarification when the session is ambiguous. Run the same follow-up with the relevant evidence and with the intended session missing.
 
 **Check.** Verify that the grounded answer addresses Friday and cites the rescheduling section. When the session is unclear, check that the assistant asks which rehearsal the speaker means.
 
-### 6.4 Trimming Conversation History
+### 6.4 Token Budgets and History Windows
 
 Implement a message window under a supplied token budget. Retain the system instructions and latest request, and keep tool calls paired with their results. Apply it to the Friday conversation and inspect which turns the window removes before the booking lookup.
 
 **Check.** Fit the request within budget, verify that retained tool calls still have their results, and show whether the Friday correction survived.
 
-### 6.5 Summarizing Earlier Turns
+### 6.5 Preserving Corrections in Summaries
 
 Replace older turns with a structured summary containing the intended session, the requested change, and any source IDs still needed. Use it with the recent-message window to handle “Can I move it?” Fetch the current booking and policy through the existing tools.
 
 **Check.** Verify that the summary preserves Friday as the intended session and the change as unresolved. Confirm that the booking lookup targets Friday and that the answer cites the retrieved policy.
 
-### 6.6 Comparing Context Strategies
+### 6.6 Measuring Accuracy and Token Use
 
 Run full history, the trimmed window, and the window with a summary on the same conversations. Keep the model, tools, and handbook index fixed. Compare answer accuracy, citation accuracy, and input tokens, including any calls used to build the summary. Inspect where one variant carries the Friday correction through to the booking lookup and another loses it.
 
