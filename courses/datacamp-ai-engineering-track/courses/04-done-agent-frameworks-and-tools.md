@@ -33,7 +33,7 @@ LangChain `create_agent`, Python tool functions with type hints and docstrings, 
 
 ### How it's used in the exercises
 
-Supply a small rehearsal schedule and an in-memory draft store alongside the handbook index. A draft records the issue, speaker's requested change and supporting references. Creating one returns a draft ID. Updating one requires that ID. Learners inspect the store after each run. Submitting a draft to the ticket queue is introduced in course 11.
+Supply a small rehearsal schedule and an in-memory draft store alongside the handbook index. A draft records the issue, speaker's requested change and supporting references. Creating one returns a draft ID. Updating one requires that ID. Learners inspect the store after each run. Submitting a draft to the ticket queue is introduced in course 12.
 
 ### Model / release
 

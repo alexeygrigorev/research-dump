@@ -33,7 +33,7 @@ Local checkout, `act`, GitHub Actions workflow YAML (events, jobs, steps, job de
 
 ### How it's used in the exercises
 
-The learner writes a workflow for the application and invokes its push event locally with `act`. A broken tool call fails the deterministic tests. A separate change that drops a citation fails a small benchmark run against the candidate. A model swap that exceeds the cost budget from course 12 fails the release gate. A passing run produces an image tagged with the tested commit.
+The learner writes a workflow for the application and invokes its push event locally with `act`. A broken tool call fails the deterministic tests. A separate change that drops a citation fails a small benchmark run against the candidate. A model swap that exceeds the cost budget from course 11 fails the release gate. A passing run produces an image tagged with the tested commit.
 
 ### Model / release
 
@@ -91,7 +91,7 @@ Pass model and judge credentials to the evaluation job through CI secrets or the
 
 ### 13.5 Running Evaluations in CI
 
-Run a small benchmark against the current checkout using real model and judge calls, with checks against the actual answers and citations. Attach the candidate commit to the report and pass it to the threshold command. A supplied candidate change drops required citations, giving learners a version whose citation checks fail even when its ordinary tests pass. Run a second supplied candidate whose quality passes and whose cost per successful request exceeds the budget set in course 12.
+Run a small benchmark against the current checkout using real model and judge calls, with checks against the actual answers and citations. Attach the candidate commit to the report and pass it to the threshold command. A supplied candidate change drops required citations, giving learners a version whose citation checks fail even when its ordinary tests pass. Run a second supplied candidate whose quality passes and whose cost per successful request exceeds the budget set in course 11.
 
 **Check.** Verify that both the citation regression and the budget overrun stop packaging, and that a stale report for another commit cannot be reused.
 
