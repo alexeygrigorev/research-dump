@@ -62,9 +62,11 @@ Python 3.13. `mcp==1.30.0`, `langchain==1.5.2`, `langchain-openai==1.8.5`, `lang
 
 ### 5.1 Introduction to MCP
 
-Watch the organizer's script and the speaker assistant look up the same handbook section through a supplied server. Follow one request from the host application through its client to the process that owns the handbook index.
+The conference organizer checks rehearsal policy from a script. Speakers ask the assistant about the same policy. Both applications need to return the current handbook section and its citation ID. An MCP server exposes the course 2 handbook index through `search` and `fetch`. Each application can discover those tools and their input schemas through an MCP client. When rehearsal policy changes, the team updates the index on the server, and both applications can retrieve the revised section using the same citation ID.
 
-**Check.** Label the three roles in the trace and identify which component reads the handbook and which chooses the tool for the speaker's question.
+Watch the organizer's script and the speaker assistant look up the rehearsal-change policy through the supplied server. Follow one request from the host application through its client to the process that owns the handbook index.
+
+**Check.** Label the host, client, and server in the trace. Identify which component chooses the tool for the speaker's question and which reads the handbook. Confirm that both clients receive the same section ID and explain where the team would update the policy.
 
 ### 5.2 MCP Clients
 
