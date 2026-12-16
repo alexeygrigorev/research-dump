@@ -1,6 +1,6 @@
-# 14. CI/CD for AI Applications - DONE
+# 13. CI/CD for AI Applications - DONE
 
-Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 5. Production. 6 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
+Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 4. Production. 6 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
 
 ## Summary
 
@@ -10,7 +10,7 @@ Learners automate the checks needed to release an AI application. They run a loc
 
 - Define and run a local CI workflow
 - Manage model credentials and evaluation budgets
-- Block packaging when tests or evaluations fail
+- Block packaging when tests or evaluations fail or costs exceed budget
 - Build and tag an image for the tested revision
 
 ## Why here
@@ -29,11 +29,11 @@ Theory and application
 
 ### Syntax / functionality involved
 
-Local checkout, `act`, GitHub Actions workflow YAML (events, jobs, steps, job dependencies, secrets), `pytest` in CI, evaluation threshold script, `docker build`
+Local checkout, `act`, GitHub Actions workflow YAML (events, jobs, steps, job dependencies, secrets), `pytest` in CI, evaluation and cost threshold script, `docker build`
 
 ### How it's used in the exercises
 
-The learner writes a workflow for the application and invokes its push event locally with `act`. A broken tool call fails the deterministic tests. A separate change that drops a citation fails a small benchmark run against the candidate. A passing run produces an image tagged with the tested commit.
+The learner writes a workflow for the application and invokes its push event locally with `act`. A broken tool call fails the deterministic tests. A separate change that drops a citation fails a small benchmark run against the candidate. A model swap that exceeds the cost budget from course 12 fails the release gate. A passing run produces an image tagged with the tested commit.
 
 ### Model / release
 
@@ -56,46 +56,46 @@ Use a local workflow runner with a supplied checkout and Docker socket. No GitHu
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 14.1 | Introduction to CI/CD | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
-| 14.2 | Running CI Locally | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
-| 14.3 | Running Tests in CI | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6; Buildcamp Week 4 |
-| 14.4 | Managing API Keys in CI | Buildcamp Week 4 judge and cost exercises |
-| 14.5 | Running Evaluations in CI | Buildcamp Week 6 `v2/06-evaluation/02-measure/06-running-evals.md` |
-| 14.6 | Building and Tagging Docker Images | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
+| 13.1 | Introduction to CI/CD | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
+| 13.2 | Running CI Locally | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
+| 13.3 | Running Tests in CI | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6; Buildcamp Week 4 |
+| 13.4 | Managing API Keys in CI | Buildcamp Week 4 judge and cost exercises |
+| 13.5 | Running Evaluations in CI | Buildcamp Week 6 `v2/06-evaluation/02-measure/06-running-evals.md` |
+| 13.6 | Building and Tagging Docker Images | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
 
 ## Detailed lesson outline
 
-### 14.1 Introduction to CI/CD
+### 13.1 Introduction to CI/CD
 
 Start with two recorded runs of the same change workflow. One fails a model-independent test and produces no release image. The other passes its checks and produces a tagged image.
 
 **Check.** Using the run output, identify the failed command, the skipped job, and the image produced by the successful run.
 
-### 14.2 Running CI Locally
+### 13.2 Running CI Locally
 
 Read the GitHub Actions-compatible workflow YAML and invoke it on the current checkout with act, a local runner for that workflow format. Use the supplied checkout and Docker-capable environment, or inspect the recorded run.
 
 **Check.** Find the push event, job, and completed command in the output.
 
-### 14.3 Running Tests in CI
+### 13.3 Running Tests in CI
 
 Add the existing pytest suite to the automatic workflow. Run a valid change and one that sends the wrong tool argument.
 
 **Check.** Show the test failure and verify that downstream jobs do not start.
 
-### 14.4 Managing API Keys in CI
+### 13.4 Managing API Keys in CI
 
 Pass model and judge credentials to the evaluation job through CI secrets or the local runner's secret configuration. Keep credentials out of the workflow file and logs. Use a small evaluation set and a supplied spending limit for real API calls.
 
 **Check.** Verify that the evaluation job can authenticate, that a missing key produces a clear configuration failure, and that secret values do not appear in run output.
 
-### 14.5 Running Evaluations in CI
+### 13.5 Running Evaluations in CI
 
-Run a small benchmark against the current checkout using real model and judge calls, with checks against the actual answers and citations. Attach the candidate commit to the report and pass it to the threshold command. A supplied candidate change drops required citations, giving learners a version whose citation checks fail even when its ordinary tests pass.
+Run a small benchmark against the current checkout using real model and judge calls, with checks against the actual answers and citations. Attach the candidate commit to the report and pass it to the threshold command. A supplied candidate change drops required citations, giving learners a version whose citation checks fail even when its ordinary tests pass. Run a second supplied candidate whose quality passes and whose cost per successful request exceeds the budget set in course 12.
 
-**Check.** Check that the candidate regression stops packaging and that a stale report for another commit cannot be reused.
+**Check.** Verify that both the citation regression and the budget overrun stop packaging, and that a stale report for another commit cannot be reused.
 
-### 14.6 Building and Tagging Docker Images
+### 13.6 Building and Tagging Docker Images
 
 Build the existing Dockerfile only after the required jobs pass. Tag the image with the commit ID and hand that tag to the Kubernetes exercise.
 

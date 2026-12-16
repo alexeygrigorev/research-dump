@@ -34,7 +34,7 @@ Python 3.13. Exact proposed direct pins are listed below and in requirements.in.
 
 ## Local services and system tools
 
-- Local SQLite/vector storage and supplied embedding-model assets; a supplied PostgreSQL sandbox is used only for the database comparison. No hosted database account is required.
+- The core track builds the handbook keyword index from bundled Markdown. The archived vector search, PDF processing, and capstone outlines use additional dependencies from the original lockfile.
 - Local MCP server processes over stdio.
 - A preconfigured local Langfuse service and bundled trace exports. No learner registration or external Langfuse subscription is required.
 - Docker, a local workflow runner, kind, and kubectl are provided by the workspace. CI uses local workflow execution, not GitHub-hosted Actions or the GitHub CLI.
@@ -45,4 +45,4 @@ The container-engine, cluster, tracing-service, and workflow-runner releases mus
 
 ## Exercise behavior
 
-Model-based evaluation uses real model and judge calls within a supplied budget. Recorded traces and run logs support diagnosis and comparison exercises. Deterministic unit tests cover pure application logic; no mocked model responses are required by the CI course. The capstone starts from a supplied integration scaffold and assesses selected functions and decisions within seven lessons.
+Model-based evaluation uses real model and judge calls within a supplied budget. Recorded traces and run logs support diagnosis and comparison exercises. Deterministic unit tests cover pure application logic; no mocked model responses are required by the CI course. The testing course starts from a supplied Python package and API wrapper for the assistant.

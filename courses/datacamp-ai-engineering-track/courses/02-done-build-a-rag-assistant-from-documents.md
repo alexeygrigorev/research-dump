@@ -15,7 +15,7 @@ Learners build a retrieval-augmented generation pipeline over a collection of do
 
 ## Why here
 
-Builds on API calls by adding document retrieval, creating a baseline for semantic search.
+Builds on API calls by adding document retrieval, creating a baseline for the tool-using agent.
 
 ## Transformation
 
@@ -48,7 +48,7 @@ Python 3.13. `openai==3.57.0`, `pydantic==2.14.4`, `minsearch==0.2.0`. Use DataC
 
 ### Notes
 
-MinSearch runs in memory. Bundle Markdown pages covering slide submission, rehearsal scheduling, and speaker check-in. Give each section a stable source ID that can be cited after re-chunking. Reuse these IDs in course 3.
+MinSearch runs in memory. Bundle Markdown pages covering slide submission, rehearsal scheduling, and speaker check-in. Give each section a stable source ID that can be cited after re-chunking. Reuse these IDs in the agent search and fetch tools.
 
 ## Lesson outline and source map
 

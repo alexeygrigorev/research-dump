@@ -1,6 +1,6 @@
-# 15. Deploying AI Applications with Kubernetes - DONE
+# 14. Deploying AI Applications with Kubernetes - DONE
 
-Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 5. Production. 6 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
+Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 4. Production. 6 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
 
 ## Summary
 
@@ -57,46 +57,46 @@ Supply a local kind cluster or a preprovisioned isolated cluster in the exercise
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 15.1 | Introduction to Kubernetes | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
-| 15.2 | Local Kubernetes with kind | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
-| 15.3 | Kubernetes Deployments and Readiness | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
-| 15.4 | Kubernetes Services | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
-| 15.5 | Application Configuration | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
-| 15.6 | Updates and Rollbacks | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
+| 14.1 | Introduction to Kubernetes | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
+| 14.2 | Local Kubernetes with kind | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
+| 14.3 | Kubernetes Deployments and Readiness | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
+| 14.4 | Kubernetes Services | ML Zoomcamp `10-kubernetes/06-kubernetes-simple-service.md` |
+| 14.5 | Application Configuration | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
+| 14.6 | Updates and Rollbacks | AI Dev Tools Zoomcamp 2026 deployment homework, Question 6 |
 
 ## Detailed lesson outline
 
-### 15.1 Introduction to Kubernetes
+### 14.1 Introduction to Kubernetes
 
 Inspect a running Deployment, its Pods, and a Service. See how the Service selects Pods, then follow one HTTP request through a local port-forward to a selected Pod.
 
 **Check.** Identify which object keeps a replica running and which gives clients a stable target.
 
-### 15.2 Local Kubernetes with kind
+### 14.2 Local Kubernetes with kind
 
 Create a local Kubernetes cluster with kind or use the preprovisioned environment. Load the exact image tag produced by the CI lesson.
 
 **Check.** Check node readiness and verify the image referenced by the Deployment is available.
 
-### 15.3 Kubernetes Deployments and Readiness
+### 14.3 Kubernetes Deployments and Readiness
 
 Write or complete the Deployment with matching labels, a container port, and a readiness probe. Use a supplied bad image or probe configuration to practice diagnosis.
 
 **Check.** Explain the failed state using recorded events or logs, then verify the corrected Pod is ready.
 
-### 15.4 Kubernetes Services
+### 14.4 Kubernetes Services
 
 Add a Service selector and port mapping. Forward the Service port to the learner’s machine and submit a speaker handbook question.
 
 **Check.** Verify that the Service has a ready backend and that the response cites the expected section.
 
-### 15.5 Application Configuration
+### 14.5 Application Configuration
 
 Pass the assistant’s non-secret settings through a ConfigMap and a placeholder credential through a Secret reference. Keep the exercised endpoint read-only and its fixtures local to the service.
 
 **Check.** Change a harmless runtime setting and verify its effect after restarting the workload. With a dummy credential, confirm the application sees the Secret reference without showing its value in normal output.
 
-### 15.6 Updates and Rollbacks
+### 14.6 Updates and Rollbacks
 
 Update to a new image tag, wait on readiness, then diagnose a supplied bad update and roll back. Use the same request as a smoke check after rollback.
 

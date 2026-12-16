@@ -1,6 +1,6 @@
-# 6. Building Agents with LangChain and Pydantic AI - DONE
+# 4. Building Agents with LangChain and Pydantic AI - DONE
 
-Part of the [DRAFT DataCamp AI Engineering track plan](../README.md). Stage: 3. Agents. 6 lessons, 2–3 hours.
+Part of the [DRAFT DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents. 6 lessons, 2–3 hours.
 
 ## Summary
 
@@ -33,7 +33,7 @@ LangChain `create_agent`, Python tool functions with type hints and docstrings, 
 
 ### How it's used in the exercises
 
-Supply a small rehearsal schedule and an in-memory draft store alongside the handbook index. A draft records the issue, speaker's requested change and supporting references. Creating one returns a draft ID. Updating one requires that ID. Learners inspect the store after each run. Submitting a draft to the ticket queue is introduced in course 13.
+Supply a small rehearsal schedule and an in-memory draft store alongside the handbook index. A draft records the issue, speaker's requested change and supporting references. Creating one returns a draft ID. Updating one requires that ID. Learners inspect the store after each run. Submitting a draft to the ticket queue is introduced in course 11.
 
 ### Model / release
 
@@ -49,46 +49,46 @@ Python 3.13. `openai==3.57.0`, `pydantic==2.14.4`, `langchain==1.5.2`, `langchai
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 6.1 | Agents with LangChain | BC `v2/03-agents/06-agent-frameworks-alternatives/03-langchain.md`, LZ `01-agentic-rag/15-frameworks.md` |
-| 6.2 | Defining Typed Tools | BC `v2/03-agents/03-agent-frameworks/03-tools-class.md`, adapted to schedule data |
-| 6.3 | Reading and Writing Data with Tools | New workflow exercise extending the BC tool collection |
-| 6.4 | Structured Agent Output | BC `v2/03-agents/02-agent-basics/05-structured-output.md` |
-| 6.5 | Streaming Agent Events | BC `v2/03-agents/03-agent-frameworks/06-event-stream-handlers.md` |
-| 6.6 | Agents with Pydantic AI | BC `v2/03-agents/03-agent-frameworks/05-pydantic-ai.md` |
+| 4.1 | Agents with LangChain | BC `v2/03-agents/06-agent-frameworks-alternatives/03-langchain.md`, LZ `01-agentic-rag/15-frameworks.md` |
+| 4.2 | Defining Typed Tools | BC `v2/03-agents/03-agent-frameworks/03-tools-class.md`, adapted to schedule data |
+| 4.3 | Reading and Writing Data with Tools | New workflow exercise extending the BC tool collection |
+| 4.4 | Structured Agent Output | BC `v2/03-agents/02-agent-basics/05-structured-output.md` |
+| 4.5 | Streaming Agent Events | BC `v2/03-agents/03-agent-frameworks/06-event-stream-handlers.md` |
+| 4.6 | Agents with Pydantic AI | BC `v2/03-agents/03-agent-frameworks/05-pydantic-ai.md` |
 
 ## Detailed lesson outline
 
-### 6.1 Agents with LangChain
+### 4.1 Agents with LangChain
 
-Register course 5's search and fetch functions with a LangChain agent. Run the same rehearsal-policy question. Match the tool request, result and final message to the steps in the manual loop.
+Register course 3's search and fetch functions with a LangChain agent. Run the same rehearsal-policy question. Match the tool request, result and final message to the steps in the manual loop.
 
 **Check.** Compare the two traces. In each, the fetched section ID must come from the search results and appear in the answer.
 
-### 6.2 Defining Typed Tools
+### 4.2 Defining Typed Tools
 
 Add a typed tool that takes a speaker ID and returns that speaker's rehearsal slot, time and room. Write a description that distinguishes an individual booking from general handbook policy.
 
 **Check.** Inspect the advertised schema. Call the tool for two speakers and an unknown ID. Verify that each known booking comes from the matching row and that the missing booking is reported.
 
-### 6.3 Reading and Writing Data with Tools
+### 4.3 Reading and Writing Data with Tools
 
 Implement create and update tools around the supplied draft store. Ask for a draft about a rehearsal conflict, then say “Add that I can do Friday afternoon.” Pass the first tool's draft ID into the update.
 
 **Check.** Inspect the store. It must contain one draft with the correction and original references. An update for an unknown ID must return an error and leave existing drafts intact.
 
-### 6.4 Structured Agent Output
+### 4.4 Structured Agent Output
 
 Define a reply with answer text, source IDs and an optional draft ID. Return it from a handbook-only request and from a request to draft a ticket.
 
 **Check.** Parse both replies. Match cited sections to the fetched evidence and the returned draft ID to the stored draft. The handbook-only request should leave the store empty.
 
-### 6.5 Streaming Agent Events
+### 4.5 Streaming Agent Events
 
 Add a stream consumer to the rehearsal lookup. Show that the booking arrived, then display answer text as it becomes available. Use a supplied sequence of events that includes tool-call arguments and a tool result.
 
 **Check.** Verify that the progress message follows the tool result, assembled answer text matches the completed response, and tool-call arguments stay out of the speaker-facing text.
 
-### 6.6 Agents with Pydantic AI
+### 4.6 Agents with Pydantic AI
 
 Use a starter Pydantic AI agent. Register the existing rehearsal lookup and draft-creation functions and declare the same reply type. Replay the request against a fresh draft store.
 
