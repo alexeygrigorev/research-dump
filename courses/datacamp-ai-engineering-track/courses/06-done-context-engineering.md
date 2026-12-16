@@ -10,12 +10,11 @@ Learners set a token budget, choose handbook excerpts that answer the question, 
 
 ## Learning objectives
 
-- Count the tokens in a model request and reserve room for the answer
-- Select handbook excerpts that cover the rule and its exception within a token budget
-- Shorten a booking tool result while retaining the facts the answer needs
-- Summarize policy text while preserving exact deadlines, conditions, and citation IDs
-- Store a large tool result outside the model request and fetch one section when needed
-- Answer a rescheduling question with a request that fits the budget and cite the policy that supports the answer
+- Set a token budget for a model request and reserve room for the answer
+- Select the information a model needs to answer within a token budget
+- Trim structured tool results while keeping the fields needed for the task
+- Summarize long results while preserving the facts and references needed for the answer
+- Store large results outside the model request and retrieve relevant details on demand
 
 ## Why here
 
