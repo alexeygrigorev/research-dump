@@ -10,7 +10,7 @@ Learners decide when a fixed workflow, one agent, or specialist agents are appro
 
 - Choose an orchestration approach for a defined task
 - Represent workflow state and route work to specialist agents
-- Combine worker results without losing supporting evidence
+- Combine policy and booking findings and keep the source ID for each
 - Bound review loops and compare parallel and sequential execution
 
 ## Why here

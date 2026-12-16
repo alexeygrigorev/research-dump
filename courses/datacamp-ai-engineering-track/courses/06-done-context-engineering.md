@@ -6,7 +6,7 @@ Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents
 
 A speaker asks, “The organizer canceled my rehearsal. Can I reschedule today?” The booking tool and handbook search return 10,000 tokens of material. This request has room for 2,000 tokens of evidence. The assistant needs the cancellation record, the usual deadline, and the handbook exception that allows a same-day request when the organizer cancels.
 
-Learners set a token budget, select supporting evidence, trim structured tool results, summarize long results, and store full results outside the model request for on-demand lookup. They finish by answering one rescheduling question within the budget and checking the answer against the handbook.
+Learners set a token budget, choose handbook excerpts that answer the question, trim structured tool results, summarize long results, and store full results outside the model request for on-demand lookup. They finish by answering one rescheduling question within the budget and checking the answer against the handbook.
 
 ## Learning objectives
 
