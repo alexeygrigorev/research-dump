@@ -4,12 +4,14 @@ Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents
 
 ## Summary
 
-Learners inspect the inputs a speaker assistant receives on each turn. They diagnose wrong deadlines and lost follow-up details, then use a prompt, history window, and compact summary to keep the assistant accurate within a token budget.
+Learners decide what information a speaker assistant needs for the current turn as its conversation grows. They diagnose missing handbook evidence and lost corrections, then compare full history, a recent-message window, and a window with a structured summary.
+
+A speaker says, “I meant the Friday rehearsal,” then ten turns later asks, “Can I move it?” Full history carries the correction along with superseded details and uses more tokens. A short window can drop the correction altogether. The assistant needs the intended session to look up the current booking and find the policy in the course 2 handbook index. It can then answer with the relevant section ID and leave the requested change open until it is confirmed.
 
 ## Learning objectives
 
 - Inspect instructions, conversation turns, tool results, and retrieved passages in a recorded model request
-- Identify missing evidence, outdated facts, and conflicting instructions in failed runs
+- Diagnose missing handbook evidence and lost or stale conversation details
 - Preserve instructions, recent turns, and source references when trimming history
 - Summarize older turns while preserving user corrections and unresolved requests
 - Compare context strategies on the same conversations using answer accuracy, citation accuracy, and input tokens
@@ -34,7 +36,7 @@ System messages, request and tool-event inspection, input token counts, message 
 
 ### How it's used in the exercises
 
-Supply the speaker assistant and recorded conversations with known answers. One case retrieves the draft-slide deadline when asked about final slides. Another loses a speaker's correction as the conversation grows. Learners diagnose each case, then implement a context builder that keeps current instructions, recent turns, and the relevant handbook sections. They compare full conversation history, a bounded window, and a window with a summary on the same cases.
+Use the Friday rehearsal conversation throughout the course. Supply the speaker assistant, a booking fixture, the course 2 handbook index, and recorded requests. Include a second case where a final-slides question retrieves the draft-slides section, so learners can diagnose a retrieval error alongside a lost correction. Learners build the context for each turn and compare full history, a bounded window, and a window with a structured summary on the same cases.
 
 ### Model / release
 
@@ -60,36 +62,36 @@ Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent cour
 
 ### 6.1 Reading a Model Request
 
-Open a recorded follow-up about a speaker's rehearsal. Identify the system instructions, latest user turn, earlier turns, and tool results. Record the input token count for each supplied run.
+Open the recorded request for “Can I move it?” Identify the instructions, earlier Friday correction, latest user turn, and tool results. Record the input token count for the full-history run.
 
-**Check.** Locate the exact tool result containing the rehearsal time and the user turn that changed which session the assistant should look up.
+**Check.** Locate the earlier turn that identifies Friday, the tool result for the current booking, and the handbook section that supports the rescheduling answer.
 
 ### 6.2 Finding the Cause of a Wrong Answer
 
-Compare two wrong deadline answers with their recorded requests. The first request contains only the draft-slide section. The second contains the final-slide section and an outdated fact from conversation history. Rerun the handbook search and inspect the source IDs returned for each query.
+Compare two failed runs. In the first, the final-slides question sends only the draft-slides section to the model. In the second, the history window drops the Friday correction, so the assistant looks up the wrong rehearsal. Rerun the first handbook query and inspect the second run's retained history and booking tool arguments.
 
-**Check.** Identify the first step to fix in each case and cite the input that supports the diagnosis.
+**Check.** Identify where each run first goes wrong. Show the retrieved section ID in the first case and the missing correction and resulting lookup in the second.
 
 ### 6.3 Writing Instructions for the Assistant
 
-Update the instructions so the assistant uses the current handbook as evidence for policy claims, cites its source, and asks for clarification when the speaker or deliverable is ambiguous. Run the same prompt with relevant and missing evidence.
+Update the instructions so the assistant uses the speaker's latest correction to identify the session, the current booking result for its status, and the handbook for rescheduling policy. Ask for clarification when the session is ambiguous. Run the same follow-up with the relevant evidence and with the intended session missing.
 
-**Check.** Verify that the grounded answer cites the final-slide section and that the second response leaves an unsupported deadline open.
+**Check.** Verify that the grounded answer addresses Friday and cites the rescheduling section. When the session is unclear, check that the assistant asks which rehearsal the speaker means.
 
 ### 6.4 Trimming Conversation History
 
-Implement a message window under a supplied token budget. Retain the system instructions and latest request, and keep tool calls paired with their results. Inspect what gets removed before sending the shorter request.
+Implement a message window under a supplied token budget. Retain the system instructions and latest request, and keep tool calls paired with their results. Apply it to the Friday conversation and inspect which turns the window removes before the booking lookup.
 
-**Check.** Fit a recorded conversation within budget and verify that the latest request and its relevant tool evidence are present.
+**Check.** Fit the request within budget, verify that retained tool calls still have their results, and show whether the Friday correction survived.
 
 ### 6.5 Summarizing Earlier Turns
 
-Replace older turns with a structured summary containing the speaker's latest correction, open questions, and references that still matter. Give the assistant a follow-up that depends on a correction made before the window begins.
+Replace older turns with a structured summary containing the intended session, the requested change, and any source IDs still needed. Use it with the recent-message window to handle “Can I move it?” Fetch the current booking and policy through the existing tools.
 
-**Check.** Verify that the summary preserves the corrected session and distinguishes an unresolved deadline from a confirmed one.
+**Check.** Verify that the summary preserves Friday as the intended session and the change as unresolved. Confirm that the booking lookup targets Friday and that the answer cites the retrieved policy.
 
 ### 6.6 Comparing Context Strategies
 
-Run full history, the trimmed window, and the window with a summary on the same recorded conversations. Compare input tokens, correct answers, and supported citations. Inspect one failure that changes between variants.
+Run full history, the trimmed window, and the window with a summary on the same conversations. Keep the model, tools, and handbook index fixed. Compare answer accuracy, citation accuracy, and input tokens, including any calls used to build the summary. Inspect where one variant carries the Friday correction through to the booking lookup and another loses it.
 
 **Check.** Choose a strategy for the supplied budget and explain the choice using one observed quality difference and the measured token counts.
