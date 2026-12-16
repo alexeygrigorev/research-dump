@@ -6,7 +6,7 @@ Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 2. Agents
 
 A speaker corrects which rehearsal they mean from Thursday to Friday. Several turns later they ask, “Can I move it?” If the assistant loses the correction, it may look up Thursday. Even when it identifies Friday, it can still give the wrong time by reusing an old booking result.
 
-Learners start with the speaker assistant from the agent courses. They keep the facts a question needs, carry an unfinished request across a long conversation, and answer with current booking and policy information. They practice asking for a missing detail and test whether their changes improve answers within a token limit.
+Learners start with the speaker assistant from the agent courses. They keep the facts a question needs, carry an unfinished request across a long conversation, and answer with current booking and policy information. They check whether smaller model requests still produce correct answers.
 
 ## Learning objectives
 
@@ -15,11 +15,11 @@ Learners start with the speaker assistant from the agent courses. They keep the 
 - Keep the speaker's reason and unfinished request available after earlier messages are dropped
 - Use the speaker's latest correction and check the current booking and policy before answering a follow-up
 - Ask a focused question when the intended rehearsal is unclear and explain when the booking or policy cannot be verified
-- Compare two versions of the assistant on the same long conversations using answer accuracy, citations, and input tokens
+- Check whether each model request fits its input token budget and whether smaller requests preserve correct answers and citations
 
 ## Why here
 
-Courses 1–4 supply the chat history, handbook index, and tool calls. Learners can now change which details reach the model and see the effect on a working assistant before adding multiple agents.
+[RAG](02-done-build-a-rag-assistant-from-documents.md) already teaches finding and citing handbook passages. [Agent Basics](03-done-agent-basics.md) supplies the conversation and tool loops, and [Building Agents](04-done-agent-frameworks-and-tools.md) supplies the booking and draft tools. Learners start with those pieces in place. The new work is shortening bulky tool results, summarizing earlier details of an unfinished request, and fetching facts again when they may have changed.
 
 ## Transformation
 
@@ -33,11 +33,11 @@ Theory and application
 
 ### Syntax / functionality involved
 
-Recorded model requests and tool calls, token counting, field selection, passage selection with citation IDs, structured summaries, Pydantic session records, and fresh tool lookups.
+Recorded model requests and tool calls, input token estimates and budget checks, field selection, passage selection with citation IDs, structured summaries, Pydantic session records, and fresh tool lookups.
 
 ### How it's used in the exercises
 
-Supply the working assistant, a booking fixture with Thursday and Friday rehearsals, the course 2 handbook index with stable section IDs, and a long conversation in which the speaker corrects the day. Include a large booking response, a long handbook section with a relevant exception, an updated booking, and follow-ups with missing facts. Supply the existing chat history and tool loop. Learners inspect a failure, change what the assistant sends to the model, and compare the starter and revised assistants on the same cases.
+Supply the working assistant, the course 2 handbook index with stable section IDs, and a long conversation in which the speaker corrects the day. Extend the course 4 booking fixture with Thursday and Friday rehearsals and supply a lookup by rehearsal ID. Include a large booking response, a long handbook section with a relevant exception, an updated booking, and follow-ups with missing facts. Supply the existing chat history and tool loop. Learners inspect a failure, change what the assistant sends to the model, and record input size against the budget as each version runs the same cases.
 
 ### Model / release
 
@@ -50,6 +50,7 @@ Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent cour
 - [LangChain Academy’s summarization notebook](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/chatbot-summarization.ipynb) demonstrates summarizing older messages while keeping a running summary.
 - [Google’s long-running agents lab](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#3) shows how a ticket agent keeps exact facts in session state while summarizing turns. The [stale-data exercise](https://codelabs.developers.google.com/codelabs/long-running-agents/instructions?hl=en#5) informs the booking refresh.
 - Edureka’s [Memory Systems and Knowledge Essentials module](https://www.coursera.org/learn/develop-intelligent-ai-agents-openai#modules) lists a comparison of raw and summarized memory. The final exercise adapts that comparison to booking and citation checks.
+- [Observability](09-done-monitoring-and-observability-for-llm-applications.md#94-tracking-tokens-and-costs) builds on the per-call measurements by collecting token usage in application traces.
 
 ## Lesson outline and source map
 
@@ -60,7 +61,7 @@ Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent cour
 | 6.3 | Keeping Track of an Unfinished Request | LangChain Academy running-summary notebook |
 | 6.4 | Answering with Up-to-Date Information | Google session state and stale-data lab, adapted to course 4 bookings and course 2 handbook search |
 | 6.5 | Asking for Missing Information | Course 3 tool loop and course 2 insufficient-evidence checks |
-| 6.6 | Testing Answers in Long Conversations | Edureka’s memory comparison and the speaker assistant cases |
+| 6.6 | Checking Context Size and Answer Quality | Course 1 token counts and Edureka’s memory comparison |
 
 ## Detailed lesson outline
 
@@ -94,8 +95,8 @@ Run “Can I move it?” in a new conversation with two possible rehearsals. Add
 
 **Check.** Verify that the first case asks one focused question and skips the booking lookup until the speaker answers. Verify that the second reports the known booking details and leaves the rescheduling rules unconfirmed.
 
-### 6.6 Testing Answers in Long Conversations
+### 6.6 Checking Context Size and Answer Quality
 
-Run the starter assistant and the revised assistant on the same cases with the same model and starting fixtures. Include a correction outside the recent messages, a booking that changes between turns, and a request that needs clarification. Rerun one case with a single change disabled to see which technique affected the outcome.
+Use the supplied counter to estimate the size of each model request before sending it. Run the starter and revised assistants on the same long conversations with the same model and starting fixtures. Include a correction outside the recent messages, a booking that changes between turns, and a request that needs clarification.
 
-**Check.** Record the lookup target, whether the answer or clarification was correct, whether the policy citation was supported where applicable, and total input tokens including any calls used to summarize. Choose the changes to keep based on the observed failures and the token limit.
+**Check.** Find the largest request from each version and check whether it fits the budget. Verify that the revised assistant still looks up the right rehearsal, gives a supported citation when it can answer, and asks when it needs a detail. Include summarization calls when comparing total input tokens.

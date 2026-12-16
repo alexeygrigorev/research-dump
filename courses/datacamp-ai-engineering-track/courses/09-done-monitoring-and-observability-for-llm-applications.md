@@ -9,7 +9,7 @@ Learners add tracing to an AI application and inspect what happened inside a run
 ## Learning objectives
 
 - Instrument model and tool calls and inspect their traces
-- Attribute token usage and cost to runs and sessions
+- Spot oversized model requests in traces and attribute token usage and cost to runs and sessions
 - Connect user feedback to the correct answer
 - Review traces and build a dataset with checked answers
 
@@ -29,11 +29,11 @@ Theory and application
 
 ### Syntax / functionality involved
 
-Langfuse SDK, wrapped OpenAI client, `@observe`, traces and observations, session IDs, token usage, feedback scores, annotation queues, and dataset items.
+Langfuse SDK, wrapped OpenAI client, `@observe`, traces and observations, session IDs, token usage, context size estimates, feedback scores, annotation queues, and dataset items.
 
 ### How it's used in the exercises
 
-Learners instrument the existing agent, send requests to the supplied local Langfuse service, inspect traces and costs, attach feedback, review a run, and create a dataset item. A captured trace export supports analysis tasks; it does not replace live model calls.
+Learners instrument the existing agent, send requests to the supplied local Langfuse service, inspect traces and costs, attach feedback, review a run, and create a dataset item. They use per-call context size and the token budget to find a request that grew too large. A captured trace export supports the analysis tasks alongside live model calls.
 
 ### Model / release
 
@@ -43,6 +43,7 @@ Python 3.13. `langfuse==5.2.0`, `openai==3.57.0`, `pydantic==2.14.4`. Use DataCa
 
 - [AI Shipping Labs Langfuse workshop](https://github.com/AI-Shipping-Labs/workshops/tree/main/2026/2026-11-04-langfuse-tracing): `README.md`, `agent.py`, and `search.py` cover the wrapped OpenAI client, `@observe`, and trace inspection. `evals/setup_review_queue.py` and `evals/queue_to_dataset.py` cover human review and promotion of checked traces into a dataset.
 - Buildcamp Week 5 supplies the session-cost and feedback exercise patterns. [Buildcamp monitoring](https://github.com/alexeygrigorev/ai-bootcamp/tree/60cc917c776e74d3aaeffb2d24f8f93c320e4b8b/v2/05-monitoring).
+- [Langfuse metadata](https://langfuse.com/docs/observability/features/metadata) and [trace guidance](https://langfuse.com/docs/observability/best-practices) explain where to record the context budget and read model-reported usage.
 
 ### Notes
 
@@ -55,7 +56,7 @@ Provide a preconfigured, locally hosted Langfuse service in the exercise workspa
 | 9.1 | Introduction to LLM Observability | Workshop `README.md` |
 | 9.2 | Tracing Agents and Tools | Workshop `README.md`, `app.py`; Workshop `agent.py`, `search.py` |
 | 9.3 | Inspecting Agent Traces | Workshop `README.md`, `agent.py` |
-| 9.4 | Tracking Tokens and Costs | Buildcamp Week 5 homework |
+| 9.4 | Tracking Tokens and Costs | Buildcamp Week 5 homework and the course 6 context-size check |
 | 9.5 | User Feedback | Buildcamp user feedback |
 | 9.6 | Human Review | Workshop `evals/setup_review_queue.py` |
 | 9.7 | Building Datasets from Traces | Workshop `evals/queue_to_dataset.py` |
@@ -86,9 +87,11 @@ Compare two questions sent close together. Follow one run through its model call
 
 ### 9.4 Tracking Tokens and Costs
 
-Group two conversation turns by session ID. Inspect each model call's token usage and calculate costs with the supplied rates, including a charged retry.
+Add the course 6 input-size estimate and budget to the metadata on each model call. Include estimated token counts for conversation messages, summaries, and tool results. Open a session with a normal turn and a turn that sends an unusually large handbook result. Find the first call above budget and identify which part of the input grew.
 
-**Check.** Report per-turn and session totals and exclude an unrelated nearby trace.
+Group the two turns by session ID. Use the model's reported usage to calculate costs with the supplied rates, including a charged retry.
+
+**Check.** Point to the call that went over budget and the input category that caused it. Report per-turn and session costs and exclude an unrelated nearby trace.
 
 ### 9.5 User Feedback
 
