@@ -33,7 +33,7 @@ LangGraph `StateGraph`, typed state, nodes and edges, conditional routing, agent
 
 ### How it's used in the exercises
 
-The policy agent may search and fetch handbook sections. The schedule agent may look up a speaker's booking. Each returns its finding and source ID. The coordinating step owns the final reply and writes a draft only when requested. Each lesson extends a supplied graph scaffold. The single-agent LangChain assistant remains the baseline for these comparisons and supplies the starter used in testing.
+The policy agent may search and fetch handbook sections. The schedule agent may look up a speaker's booking. Each returns its finding and source ID. The coordinating step owns the final reply and writes a draft only when requested. Each lesson extends a supplied graph scaffold. Learners compare their workflows with the single-agent LangChain assistant and use that assistant in the testing course.
 
 ### Model / release
 
