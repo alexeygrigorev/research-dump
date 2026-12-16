@@ -3,8 +3,12 @@ name: Historical Data CI
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'courses/datacamp-ai-engineering-track/**.md'
   push:
     branches: [main]
+    paths-ignore:
+      - 'courses/datacamp-ai-engineering-track/**.md'
 
 jobs:
   validate-historical-dataset:
