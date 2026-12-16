@@ -10,11 +10,12 @@ A speaker says, “I meant the Friday rehearsal,” then ten turns later asks, �
 
 ## Learning objectives
 
-- Inspect instructions, conversation turns, tool results, and retrieved passages in a recorded model request
-- Diagnose missing handbook evidence and lost or stale conversation details
-- Preserve instructions, recent turns, and source references when trimming history
-- Summarize older turns while preserving user corrections and unresolved requests
-- Compare context strategies on the same conversations using answer accuracy, citation accuracy, and input tokens
+- Open a saved model request and find the instructions, earlier messages, and tool results it received
+- Find whether a wrong answer started with the wrong handbook section or a missing chat message
+- Write instructions that tell the assistant to use the latest correction for the rehearsal day, the booking tool for its status, and the handbook for policy
+- Write code that keeps recent messages within a token limit and keeps each tool call together with its result
+- Save older corrections and open requests in a summary the assistant can use on the next turn
+- Test full chat history, recent messages alone, and recent messages with a summary. Compare correct answers, correct citations, and input tokens
 
 ## Why here
 
@@ -51,47 +52,47 @@ Python 3.13. Reuse the model wrapper and Pydantic dependency from the agent cour
 
 | Lesson | Title | Source |
 | :---- | :---- | :---- |
-| 6.1 | Inspecting Model Inputs | Course 3 tool loop and recorded requests |
-| 6.2 | Debugging Retrieval and Chat History | Course 2 handbook and citation checks |
-| 6.3 | Prompting for Grounded Answers | DataCamp V2 context exercise |
-| 6.4 | Token Budgets and History Windows | DataCamp V2 context exercise |
-| 6.5 | Preserving Corrections in Summaries | DataCamp V2 context exercise |
-| 6.6 | Measuring Accuracy and Token Use | Course 2 retrieval baseline and recorded conversations |
+| 6.1 | What the Model Receives | Course 3 tool loop and recorded requests |
+| 6.2 | Wrong Search Results and Missing Messages | Course 2 handbook and citation checks |
+| 6.3 | Instructions for Using Chat, Bookings, and Policy | DataCamp V2 context exercise |
+| 6.4 | Keeping Recent Chat Messages | DataCamp V2 context exercise |
+| 6.5 | Keeping Corrections in a Chat Summary | DataCamp V2 context exercise |
+| 6.6 | Testing Three Ways to Send Chat History | Course 2 retrieval baseline and recorded conversations |
 
 ## Detailed lesson outline
 
-### 6.1 Inspecting Model Inputs
+### 6.1 What the Model Receives
 
-Open the recorded request for “Can I move it?” Identify the instructions, earlier Friday correction, latest user turn, and tool results. Record the input token count for the full-history run.
+Open the saved data sent to the model when the speaker asks, “Can I move it?” Find the Friday correction in the chat messages and the booking and policy in the tool results. Find the instructions in the same request and record how many input tokens it used.
 
 **Check.** Locate the earlier turn that identifies Friday, the tool result for the current booking, and the handbook section that supports the rescheduling answer.
 
-### 6.2 Debugging Retrieval and Chat History
+### 6.2 Wrong Search Results and Missing Messages
 
-Compare two failed runs. In the first, the final-slides question sends only the draft-slides section to the model. In the second, the history window drops the Friday correction, so the assistant looks up the wrong rehearsal. Rerun the first handbook query and inspect the second run's retained history and booking tool arguments.
+Find the cause of two wrong answers. Rerun a handbook search to see why a question about final slides got the draft-slides section. Then open the data sent to the model before a booking lookup to see why it chose the wrong rehearsal after the Friday correction was left out.
 
 **Check.** Identify where each run first goes wrong. Show the retrieved section ID in the first case and the missing correction and resulting lookup in the second.
 
-### 6.3 Prompting for Grounded Answers
+### 6.3 Instructions for Using Chat, Bookings, and Policy
 
-Update the instructions so the assistant uses the speaker's latest correction to identify the session, the current booking result for its status, and the handbook for rescheduling policy. Ask for clarification when the session is ambiguous. Run the same follow-up with the relevant evidence and with the intended session missing.
+Write instructions that tell the assistant where to get each fact. Use the speaker's latest correction for which rehearsal they mean, the booking tool for what is currently booked, and the handbook for how to reschedule. Run the same question with the Friday correction present and then with the rehearsal day unclear.
 
 **Check.** Verify that the grounded answer addresses Friday and cites the rescheduling section. When the session is unclear, check that the assistant asks which rehearsal the speaker means.
 
-### 6.4 Token Budgets and History Windows
+### 6.4 Keeping Recent Chat Messages
 
-Implement a message window under a supplied token budget. Retain the system instructions and latest request, and keep tool calls paired with their results. Apply it to the Friday conversation and inspect which turns the window removes before the booking lookup.
+Write Python code that keeps as many of the newest chat messages as the token limit allows. Always keep the system instructions and the latest request. Keep each tool call together with its result. Run the code on the rehearsal chat and see which older messages it leaves out.
 
 **Check.** Fit the request within budget, verify that retained tool calls still have their results, and show whether the Friday correction survived.
 
-### 6.5 Preserving Corrections in Summaries
+### 6.5 Keeping Corrections in a Chat Summary
 
-Replace older turns with a structured summary containing the intended session, the requested change, and any source IDs still needed. Use it with the recent-message window to handle “Can I move it?” Fetch the current booking and policy through the existing tools.
+Make a summary of the older messages with fields for the rehearsal the speaker means, the change they want, and any source IDs still needed. Send the summary with the recent messages so the assistant can use the earlier Friday correction when it calls the booking and handbook tools.
 
 **Check.** Verify that the summary preserves Friday as the intended session and the change as unresolved. Confirm that the booking lookup targets Friday and that the answer cites the retrieved policy.
 
-### 6.6 Measuring Accuracy and Token Use
+### 6.6 Testing Three Ways to Send Chat History
 
-Run full history, the trimmed window, and the window with a summary on the same conversations. Keep the model, tools, and handbook index fixed. Compare answer accuracy, citation accuracy, and input tokens, including any calls used to build the summary. Inspect where one variant carries the Friday correction through to the booking lookup and another loses it.
+Run the same conversations three times with the same model, tools, and handbook. Send all chat messages, then only recent messages, then recent messages with a summary of the older ones. Count correct answers, correct citations, and input tokens, including any calls used to build the summary. Check which versions send the booking lookup to the Friday rehearsal.
 
 **Check.** Choose a strategy for the supplied budget and explain the choice using one observed quality difference and the measured token counts.
