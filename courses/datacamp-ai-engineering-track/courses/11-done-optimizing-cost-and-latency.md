@@ -1,4 +1,4 @@
-# 11. Cost and Latency Optimization
+# 11. Cost and Latency Optimization - DONE
 
 Part of the [DataCamp AI Engineering track plan](../README.md). Stage: 3. Application quality. 7 lessons, 2-3 hours. Each lesson is designed for approximately 20-25 minutes.
 
