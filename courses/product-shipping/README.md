@@ -1,8 +1,14 @@
-# Product Shipping with AI — single source of truth
+# Product Shipping with AI
 
-**As of 2026-10-20**, this folder is the **single source of truth** for Product Shipping with AI launch materials (curriculum, Maven copy, marketing, guests, and archived TWA sources).
+## Product validation · 17 December 2026
 
-## Live Maven cohort (verified 2026-10-20)
+[Research and practical exercises for three products](product-validation/README.md) include [the course map](product-validation/course-map.md), [a repeatable search workflow](product-validation/method.md) and [the measurement kit](product-validation/engine/README.md). The [current syllabus](https://maven.com/alexey-grigorev/product-shipping) and [cohort page](https://aishippinglabs.com/courses/product-shipping-with-ai) take precedence over the October schedule below. The December snapshot covers 11 January to 21 March 2027, ten meetings and 39 lesson items.
+
+## Launch materials as of 20 October 2026
+
+The following archive preserves historical copy, guests and source notes. Its dates, enrolment terms and prerequisites may have changed.
+
+### Historical Maven cohort snapshot (2026-10-20)
 
 | | |
 |---|---|
